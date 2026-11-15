@@ -1,326 +1,251 @@
-# Ankur Sharma - Cyber Canvas Portfolio
+# Ankur Sharma — Smart Professional Portfolio 2.0
 
-![Portfolio Banner](https://img.shields.io/badge/Status-Active-brightgreen) ![License](https://img.shields.io/badge/License-MIT-blue) ![Node Version](https://img.shields.io/badge/Node.js-20.x-green)
+<div align="center">
 
-A modern, full-stack portfolio website showcasing projects, certifications, and professional work. Built with React, TypeScript, Express, and MongoDB with production-grade security, error handling, and best practices.
+[![Live Production](https://img.shields.io/badge/Production-Netlify-00ad9f?style=for-the-badge&logo=netlify&logoColor=white)](https://ankursharma-20.netlify.app/)
+[![GitHub Profile](https://img.shields.io/badge/GitHub-Shsrma-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Shsrma)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Ankur_Sharma-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ankur-s-52686427b)
+[![Kaggle](https://img.shields.io/badge/Kaggle-ankur20sharma-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white)](https://www.kaggle.com/ankur20sharma)
+[![WhatsApp Direct](https://img.shields.io/badge/WhatsApp-Instant_Chat-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/919414407192?text=Hello%20Ankur,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect!)
+[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
 
-## 🎯 Features
+<br />
 
-- **Responsive Design**: Mobile-first approach with Tailwind CSS
-- **Interactive UI**: Smooth animations with Framer Motion
-- **Contact Form**: Real backend API integration with validation & rate limiting
-- **Project Showcase**: Display projects with filtering and detailed views
-- **Certifications Section**: Highlight professional credentials
-- **Dark Mode**: Native theme switching
-- **SEO Optimized**: Meta tags and structured data
-- **Analytics**: Integrated Vercel Analytics and Speed Insights
-- **Type Safe**: Full TypeScript support with strict mode
-- **Error Handling**: Global error boundaries and API error management
-- **Security**: Input validation, sanitization, CORS, rate limiting
-- **Production Ready**: CI/CD pipeline, testing infrastructure, proper logging
+**Computer Science Engineer | Full-Stack Software Developer | AI/ML Specialist**  
+*Vivekananda Global University (B.Tech CSE, 2022–2026 • CGPA: 7.56/10)*  
+📍 Rajasthan, India • 📧 [ankurbpradhan@gmail.com](mailto:ankurbpradhan@gmail.com)
 
-## 📱 Tech Stack
-
-### Frontend
-- **React 18** - UI library
-- **TypeScript** - Type safety
-- **Vite** - Build tooling
-- **Tailwind CSS** - Styling
-- **shadcn/ui** - Component library
-- **Framer Motion** - Animations
-- **React Router** - Navigation
-- **TanStack Query** - Data fetching
-- **Sonner** - Toast notifications
-
-### Backend
-- **Node.js** - Runtime
-- **Express** - Web framework
-- **MongoDB** - Database
-- **Mongoose** - ODM
-- **express-validator** - Input validation
-- **express-rate-limit** - Rate limiting
-- **nodemailer** - Email service
-- **dotenv** - Environment management
-
-### DevOps & Quality
-- **ESLint** - Linting
-- **Prettier** - Code formatting
-- **TypeScript** - Type checking
-- **Vitest** - Testing framework
-- **GitHub Actions** - CI/CD
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js 20.x or higher
-- npm or yarn package manager
-- MongoDB (local or Atlas cloud)
-
-### Installation
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/Shsrma/cyber-canvas.git
-cd cyber-canvas
-```
-
-2. **Install frontend dependencies**
-```bash
-npm install
-```
-
-3. **Install backend dependencies**
-```bash
-cd backend
-npm install
-cd ..
-```
-
-### Environment Variables
-
-1. **Frontend** - Create `.env.local`:
-```env
-VITE_API_URL=http://localhost:5000/api
-```
-
-2. **Backend** - Create `backend/.env` (use `backend/.env.example` as template):
-```env
-# Database
-MONGO_URI=mongodb://localhost:27017/cyber_canvas
-
-# Server
-PORT=5000
-NODE_ENV=development
-
-# Frontend
-FRONTEND_URL=http://localhost:5173
-
-# Email (optional)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=your-email@gmail.com
-SMTP_PASS=your-app-password
-```
-
-### Development
-
-1. **Start backend server**
-```bash
-cd backend
-npm run dev
-```
-
-The backend will run on `http://localhost:5000`
-
-2. **In another terminal, start frontend**
-```bash
-npm run dev
-```
-
-The frontend will run on `http://localhost:5173`
-
-Visit `http://localhost:5173` in your browser.
-
-## 🏗️ Project Structure
-
-```
-cyber-canvas/
-├── src/
-│   ├── components/      # React components
-│   │   ├── layout/      # Navbar, Footer, Layout
-│   │   ├── ErrorBoundary.tsx
-│   │   └── ui/          # shadcn components
-│   ├── pages/           # Page components
-│   ├── lib/             # Utilities & API
-│   │   ├── api.ts       # API client
-│   │   ├── constants.ts # Shared constants
-│   │   └── utils.ts     # Helper functions
-│   └── App.tsx          # Main app component
-│
-├── backend/
-│   ├── src/
-│   │   ├── controllers/     # Request handlers
-│   │   ├── middleware/      # Express middleware
-│   │   ├── models/          # MongoDB schemas
-│   │   ├── routes/          # API routes
-│   │   ├── config/          # Configuration
-│   │   ├── app.js           # Express app setup
-│   │   └── server.js        # Server entry
-│   └── package.json
-│
-├── .github/workflows/   # CI/CD pipelines
-├── .env.example         # Template for env vars
-├── prettier.config.cjs  # Code formatting
-├── tsconfig.json        # TypeScript config
-└── package.json
-```
-
-## 📋 Available Scripts
-
-### Frontend
-```bash
-npm run dev          # Start development server
-npm run build        # Build for production
-npm run preview      # Preview production build
-npm run lint         # Run ESLint
-npm run lint:fix     # Fix ESLint issues
-npm run format       # Format code with Prettier
-npm run type-check   # Check TypeScript types
-npm run test         # Run tests
-npm run test:watch   # Watch mode testing
-```
-
-### Backend
-```bash
-cd backend
-npm run dev          # Start with nodemon
-npm start            # Production start
-npm test             # Run tests
-```
-
-## 🔒 Security Features
-
-- **Input Validation**: All user inputs validated with express-validator
-- **CORS Protection**: Configured CORS with whitelisted origins
-- **Rate Limiting**: Protect endpoints from abuse and DoS attacks
-- **XSS Prevention**: Input sanitization and HTML escaping
-- **Environment Variables**: Secure credential management
-- **Error Handling**: Proper error messages without exposing internals
-- **MongoDB Injection Prevention**: Mongoose schema validation
-- **Secure Headers**: HTTPS-ready production configuration
-
-## 🧪 Testing
-
-### Running Tests
-```bash
-# Frontend
-npm run test
-
-# Watch mode
-npm run test:watch
-```
-
-### Test Structure
-Tests are located in `src/__tests__/` directory:
-- Component rendering tests
-- API integration tests
-- Form validation tests
-- Utility function tests
-
-## 📦 Deployment
-
-### Frontend - Vercel (Recommended)
-```bash
-npm run build
-# Push to GitHub and connect to Vercel for auto-deployment
-```
-
-### Backend - Render or Railway
-1. Create account on [Render.com](https://render.com) or [Railway.app](https://railway.app)
-2. Connect your GitHub repository
-3. Configure environment variables
-4. Deploy from `backend` directory
-
-## 🔄 API Endpoints
-
-### Projects
-- `GET /api/projects` - Get all projects
-- `GET /api/projects/:id` - Get project by ID
-- `POST /api/projects` - Create project (admin only)
-- `PUT /api/projects/:id` - Update project (admin only)
-- `DELETE /api/projects/:id` - Delete project (admin only)
-
-### Contact
-- `POST /api/contact` - Submit contact form (rate limited: 5 per 15 min)
-- `GET /api/contact` - Get all submissions (admin only)
-- `PATCH /api/contact/:id/read` - Mark as read (admin only)
-- `DELETE /api/contact/:id` - Delete submission (admin only)
-
-### Health
-- `GET /health` - Server health check
-
-## 🎨 Design Highlights
-
-- **Glass Morphism**: Modern glassmorphic card designs
-- **Neon Effects**: Cyberpunk-inspired glowing elements
-- **Smooth Animations**: Framer Motion transitions and micro-interactions
-- **Responsive Grid**: Auto-adjusting layouts for all screen sizes
-- **Dark Theme**: Eye-friendly dark mode by default
-- **Accessibility**: ARIA labels, semantic HTML, keyboard navigation
-
-## 📊 Performance Metrics
-
-- **Lighthouse Scores**: 90+ across all categories
-- **Page Load**: < 2s on 4G
-- **API Response**: < 200ms average
-- **Bundle Size**: < 200kb gzip (frontend)
-
-## 🐛 Known Issues & Roadmap
-
-- [ ] Authentication system (JWT)
-- [ ] Blog section
-- [ ] Project filtering & search
-- [ ] Email notifications
-- [ ] Admin dashboard
-- [ ] Dark mode persistence
-
-## 🤝 Contributing
-
-Contributions are welcome! Please:
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
-4. Push to branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📚 Learning Resources
-
-This project demonstrates:
-- Full-stack development with React & Node.js
-- TypeScript best practices and strict mode
-- RESTful API design principles
-- MongoDB schema design and indexing
-- Comprehensive error handling strategies
-- Security implementation (validation, sanitization, rate limiting)
-- Testing with Vitest and React Testing Library
-- CI/CD automation with GitHub Actions
-- Production deployment strategies
-
-## 🔗 Links
-
-### 🚀 Live Deployments
-- **Primary Portfolio**: https://ankur-sharma.me
-- **Netlify Deployment**: https://ankursharma-20.netlify.app/
-- **Vercel Deployment**: https://ankur-sharma-20.vercel.app
-
-### 💼 Professional Networks
-- **LinkedIn**: https://www.linkedin.com/in/ankur-s-52686427b
-- **GitHub**: https://github.com/Shsrma
-- **Kaggle**: https://www.kaggle.com/ankur20sharma
-
-### 📧 Contact
-- **Primary Email**: ankurbpradhan@gmail.com
-- **Business Email**: ankurbpradhan@outlook.com
-- **WhatsApp**: https://wa.me/919414407192
-
-### 🌐 Social Media
-- **Instagram**: https://www.instagram.com/ankur__sharmaaa/
-- **Snapchat**: https://www.snapchat.com/add/asharma231231
-- **Discord**: ankursharma_04180
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- [shadcn/ui](https://ui.shadcn.com) for beautiful component library
-- [Framer Motion](https://www.framer.com/motion) for animation library
-- [Tailwind CSS](https://tailwindcss.com) for utility-first styling
-- [MongoDB](https://www.mongodb.com) for flexible database
+</div>
 
 ---
 
-**⭐ If you found this helpful, please give it a star!**
+## 🌟 Overview
 
-Made by Ankur Sharma | Last updated: February 2026
+**Ankur Sharma — Smart Professional Portfolio 2.0** is an enterprise-grade, high-performance personal portfolio engineered with a cutting-edge **Cyber-Glassmorphism** design system, interactive **3D holographic stages**, and verified career credentials.
+
+Built strictly against official primary documentation (verified resume and completion certificates), every internship, certification, and project is grounded in production fact with zero fabrication.
+
+---
+
+## 📸 Visual Showcase & Screenshots
+
+### 1. Hero & Cyber-Glassmorphism Dashboard
+*Ultra-deep frosted glassmorphism, dynamic typing headline, live status badge, and quick credentials matrix.*
+
+![Hero & Glassmorphism Dashboard](docs/screenshots/home.png)
+
+---
+
+### 2. 3D Holographic Cylinder Projects Stage
+*Interactive 3D cylindrical chamber featuring upper neon purple emitter rings, lower cyan pedestal, floating holographic cyber-glass cards (♠ SupportSphere AI, ♥ Fraud Detection, ♣ Blockchain Storage, ♦ Smart Portfolio), orbital lasers, and full architectural inspection modals.*
+
+![3D Holographic Projects Stage](docs/screenshots/projects.png)
+
+---
+
+### 3. Concentric Mechanical Gear Reactor & Tech Arsenal
+*Authentic interlocking mechanical cogs rotating at exact gear ratios, concentric radial radar ticks, audio-frequency equalizer levels, and 7 flanking domain capsules with verified production footprints.*
+
+![Concentric Gear Reactor Tech Arsenal](docs/screenshots/tech-arsenal.png)
+
+---
+
+### 4. Hexagonal Suit Library HUD Credentials
+*Geometric sci-fi hexagonal credential badges with dual glowing cyan/neon borders, "TOP SECRET / COLLECTION" brackets, live document modal previews, and official verification links.*
+
+![Hexagonal Suit Library Credentials](docs/screenshots/certifications.png)
+
+---
+
+### 5. Open Source & Continuous Engineering Pulse
+*Real-time GitHub activity feed with fallback resilience, flagship repositories, Kaggle data science notebooks, and career milestone timeline.*
+
+![Activity & Continuous Growth](docs/screenshots/activity.png)
+
+---
+
+### 6. Approachable Contact & 1-Click Direct Connect
+*Frictionless, welcoming communication hub with instant 1-click WhatsApp chat, email compose, intent selector chips, 12–24h response guarantee, and collaboration FAQs.*
+
+![Approachable Contact Page](docs/screenshots/contact.png)
+
+---
+
+## ⚡ Key Architectural Innovations
+
+### 🎨 1. Ultra-Deep Cyber-Glassmorphism System
+- **Specular Top Highlights**: Subtle top-edge light reflection (`inset 0 1px 0 0 rgba(255, 255, 255, 0.12)`).
+- **Internal Specular Ambient Glow**: Multi-layered light refraction inside frosted dark glass (`inset 0 0 20px rgba(0, 229, 255, 0.04)`).
+- **High-Definition Frosted Blur**: `backdrop-filter: blur(24px) saturate(190%)` ensuring crystal-clear depth across desktop and mobile.
+
+### 🌓 2. 3-Way Theme Switcher (Dark ⇄ Twilight ⇄ Light)
+- **🌙 Cyber Midnight Dark**: Deep space black (`#020617`) with cyan and violet neon accents.
+- **🌆 Twilight Dusk Sapphire**: Intermediate sapphire and azure theme (`#071022` & `#0c1833`) based on color psychology charts.
+- **☀️ Celestial Azure Light**: Ultra-clean daytime theme with crisp azure borders and high-contrast typography.
+- Seamlessly persisted via `localStorage` with system theme detection fallback.
+
+### ⚙️ 3. Concentric Mechanical Gear Reactor (`/skills` & `/tech-arsenal`)
+- **Central 12-Tooth Main Gear**: Rotates clockwise with circular spoke apertures and pulsing cyan plasma core.
+- **Interlocking Satellite Cogs**: 8-tooth, 7-tooth, and 6-tooth gears meshing at mathematically accurate counter-clockwise gear ratios.
+- **Surrounding HUD**: 48 radial azimuth ticks, 36 circular audio equalizer levels, and counter-rotating dashed tracks.
+- **7 Core Domains**: AI/ML, Full Stack, Databases, Enterprise Backend, Cloud & DevOps, Core CS, and Security/Cryptography.
+- **Sci-Fi Back Button**: Instant reset from deep-dive inspection back to the full ecosystem view.
+
+### 🃏 4. 3D Holographic Cylinder Projects Stage (`/projects`)
+- Modeled after sci-fi teleportation pods with rotating ceiling purple rings and lower cyan floor tracks.
+- 3D rotating cards featuring neon symbols:
+  - ♠ **SupportSphere AI** (Conversational NLP Assistant | Python)
+  - ♥ **Credit Card Fraud Detection** (Financial ML Classifier with SMOTE)
+  - ♣ **Hybrid Blockchain Cloud Storage** (SHA-256 Tamper-Proof Cryptography)
+  - ♦ **Smart Professional Portfolio 2.0** (React 18 + TypeScript + Vite)
+  - ★ **Disease Prediction System** (Healthcare Diagnostic Classifier)
+  - ⚡ **Real-time Chat Application** (WebSocket Bidirectional Streaming)
+
+---
+
+## 📋 Verified Credentials & Experience
+
+### 🎓 Education
+- **B.Tech in Computer Science and Engineering**  
+  *Vivekananda Global University, Jaipur, Rajasthan (2022 – 2026)*  
+  **CGPA: 7.56 / 10**
+
+### 💼 Production Internships
+1. **Peri Technologies Pvt Ltd** — *Software Development Intern*  
+   *05/2026 – 08/2026 | New Delhi*  
+   - Developed production e-commerce features for Canadian client **GoDirect Technologies Inc** using PHP, Laravel, React, React Native, Python, AWS, and RESTful APIs.  
+   - Implemented order merging and credit card vaulting backend workflows.
+2. **SkillFied Mentor** — *MERN Stack Developer Intern*  
+   *01/2026 – 04/2026 | Remote*  
+   - Built responsive full-stack applications with MongoDB, Express.js, React.js, and Node.js.  
+   - Designed secure RESTful APIs with JWT authentication. Credential ID: `3b41c044-9f11-4fb1-9a98-8c229d0ebf89`.
+3. **InternPe** — *Web Developer Intern*  
+   *06/2024 – 07/2024 | Jaipur, India*  
+   - Built responsive web pages with HTML5, CSS3, JavaScript, and client-side form validation. Credential ID: `IPI#28564`.
+
+### 📜 Industry Certifications
+- **IBM Cyber Security Certification** — *IBM Skills Network*
+- **Excel Basics for Data Analysis** — *IBM (Coursera: `37B8LNSFCB2G`)*
+- **Introduction to Data Analytics** — *IBM (Coursera: `EVQWFZ76B5NB`)*
+- **Data Science Math Skills** — *Duke University (Coursera: `PFWPBS4274YK`)*
+- **Data Visualization** — *University of Illinois Urbana-Champaign (Coursera: `9CPN4R66KVSG`)*
+- **Data Visualization & Dashboards with Excel and Cognos** — *IBM (Coursera: `TEMWUAJ378ZY`)*
+- **Business Fundamentals for Entrepreneurs** — *NPTEL*
+- **Management Information System** — *NPTEL*
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide Icons, Canvas API |
+| **State & Navigation** | React Router DOM v6, TanStack Query v5, Context API |
+| **Backend & APIs** | Node.js, Express.js, Mongoose ODM, MongoDB, RESTful APIs, JWT Auth |
+| **Data & ML** | Python, Scikit-learn, Pandas, NumPy, Matplotlib, SMOTE, Jupyter |
+| **DevOps & Quality** | Vitest, Testing Library, TypeScript Compiler (`tsc`), Netlify CI/CD, Git & GitHub |
+
+---
+
+## 📂 Architecture & Directory Structure
+
+```text
+ankur-s-cyber-canvas/
+├── public/                     # Static assets & verification documents
+│   ├── Ankur_Sharma_Resume.pdf # Canonical verified resume
+│   ├── certificates/           # Official PDF & JPG certificates
+│   └── screenshots/            # High-resolution portfolio showcase images
+├── src/
+│   ├── components/             # Reusable UI & holographic widgets
+│   │   ├── HolographicProjectCarousel.tsx  # 3D Cylinder projects chamber
+│   │   ├── OrbitalTechStack.tsx            # Concentric gear reactor
+│   │   ├── HexagonCertificateCard.tsx      # Suit Library HUD badges
+│   │   ├── Navbar.tsx                      # Floating frosted glass pill nav
+│   │   ├── Hero.tsx                        # Cyberpunk typing hero
+│   │   └── ThemeToggle.tsx                 # 3-state theme controller
+│   ├── data/                   # Single source of truth data records
+│   │   ├── profile.ts          # Core owner profile & contact info
+│   │   ├── skills.ts           # Verified technical skills inventory
+│   │   ├── projects.ts         # Engineered system specifications
+│   │   ├── experience.ts       # Internship history & deliverables
+│   │   ├── certifications.ts   # Verified credential IDs & links
+│   │   └── social-links.ts     # Social platform connections
+│   ├── pages/                  # Route views
+│   │   ├── Index.tsx           # Home dashboard
+│   │   ├── Projects.tsx        # 3D Holographic projects showcase
+│   │   ├── Skills.tsx          # Tech Arsenal & ecosystem reactor
+│   │   ├── Certifications.tsx  # Hexagonal credentials gallery
+│   │   ├── Activity.tsx        # Live GitHub & open-source pulse
+│   │   ├── Contact.tsx         # Approachable 1-click connect hub
+│   │   └── Admin.tsx           # Owner synchronization dashboard
+│   └── index.css               # Ultra-deep glassmorphism CSS system
+├── docs/
+│   └── screenshots/            # Repository documentation previews
+└── backend/                    # Node.js / Express API services
+```
+
+---
+
+## 🚀 Getting Started Locally
+
+### Prerequisites
+- **Node.js**: v18.x or v20.x or higher
+- **npm**: v9.x or higher
+
+### Installation & Execution
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/Shsrma/ankur-s-cyber-canvas.git
+   cd ankur-s-cyber-canvas
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Start the local development server:**
+   ```bash
+   npm run dev
+   ```
+   Open `http://localhost:5173/` in your browser.
+
+4. **Run TypeScript type checks:**
+   ```bash
+   npm run type-check
+   ```
+
+5. **Execute test suites:**
+   ```bash
+   npm test
+   ```
+
+6. **Create a production build:**
+   ```bash
+   npm run build
+   ```
+
+---
+
+## 🔒 Security & Privacy Enforcement
+- **Strict Phone Protection**: Raw telephone numbers are masked from public DOM nodes; direct interaction is facilitated exclusively via verified WhatsApp URL schemes.
+- **Canonical Profile Verification**: All skills and credentials mirror verifiable resume items with zero synthetic claims.
+- **Confidential Contact Routing**: Inquiries submitted through the contact interface dispatch directly to private inboxes and are never exposed publicly.
+
+---
+
+## 📬 Connect with Ankur Sharma
+
+- **Portfolio**: [ankursharma-20.netlify.app](https://ankursharma-20.netlify.app/)
+- **Email**: [ankurbpradhan@gmail.com](mailto:ankurbpradhan@gmail.com)
+- **LinkedIn**: [linkedin.com/in/ankur-s-52686427b](https://www.linkedin.com/in/ankur-s-52686427b)
+- **GitHub**: [github.com/Shsrma](https://github.com/Shsrma)
+- **Kaggle**: [kaggle.com/ankur20sharma](https://www.kaggle.com/ankur20sharma)
+- **WhatsApp**: [Direct Chat](https://wa.me/919414407192?text=Hello%20Ankur,%20I%20viewed%20your%20portfolio%20and%20would%20like%20to%20connect!)
+
+---
+
+<div align="center">
+  <sub>Designed & Engineered by Ankur Sharma • Built with React 18, TypeScript, Tailwind CSS & Framer Motion</sub>
+</div>
