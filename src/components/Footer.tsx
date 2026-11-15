@@ -121,7 +121,7 @@ const Footer = () => {
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           <p className="text-sm text-muted-foreground flex items-center gap-1">
-            © {currentYear} {PROFILE.fullName}.{' '}
+            © {currentYear} {PROFILE.fullName} (ankursharma-20). All rights reserved.
           </p>
           <p className="text-xs text-muted-foreground">{PROFILE.headline}</p>
         </motion.div>

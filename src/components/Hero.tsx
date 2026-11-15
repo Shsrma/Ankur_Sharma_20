@@ -98,7 +98,7 @@ const Hero = () => {
 
             {/* Lead Description */}
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
-              Computer Science Engineer with hands-on production experience across 3 software
+              Computer Science Engineer from Vivekananda Global University (<span className="text-cyan-300 font-mono font-medium">ankursharma-20</span>) with hands-on production experience across 3 software
               internships. I craft fast, modern & scalable web applications with clean code, secure
               architectures, and verifiable engineering impact.
             </p>

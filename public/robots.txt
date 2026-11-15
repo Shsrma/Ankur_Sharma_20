@@ -12,3 +12,6 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+# Sitemap Index for Search Engines
+Sitemap: https://ankursharma-20.netlify.app/sitemap.xml
