@@ -15,6 +15,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { PROFILE, PROFILE_LINKS } from '@/data/profile';
 import { contactAPI } from '@/lib/api';
 import TopMessages from '@/components/TopMessages';
 
@@ -63,14 +64,14 @@ const CATEGORIES: ContactCategory[] = [
         name: 'LinkedIn',
         icon: Linkedin,
         value: 'Profile',
-        href: 'https://www.linkedin.com/in/ankur-s-52686427b',
+        href: PROFILE_LINKS.linkedin,
         primary: true,
       },
       {
         name: 'Email',
         icon: Mail,
-        value: 'ankurbpradhan@gmail.com',
-        href: 'mailto:ankurbpradhan@gmail.com',
+        value: PROFILE.contact.primaryEmail,
+        href: `mailto:${PROFILE.contact.primaryEmail}`,
       },
     ],
     suggestedMessage:
@@ -87,14 +88,14 @@ const CATEGORIES: ContactCategory[] = [
         name: 'GitHub',
         icon: Github,
         value: 'Shsrma',
-        href: 'https://github.com/Shsrma',
+        href: PROFILE_LINKS.github,
         primary: true,
       },
       {
         name: 'Discord',
         icon: MessageSquare,
-        value: 'ankursharma_04180',
-        href: 'https://discord.com',
+        value: PROFILE_LINKS.discordUser,
+        href: PROFILE_LINKS.discord,
       },
     ],
     suggestedMessage:
@@ -110,15 +111,15 @@ const CATEGORIES: ContactCategory[] = [
       {
         name: 'Email',
         icon: Mail,
-        value: 'ankurbpradhan@gmail.com',
-        href: 'mailto:ankurbpradhan@gmail.com?subject=Freelance%20Inquiry',
+        value: PROFILE.contact.primaryEmail,
+        href: `mailto:${PROFILE.contact.primaryEmail}?subject=Freelance%20Inquiry`,
         primary: true,
       },
       {
         name: 'WhatsApp',
         icon: MessageSquare,
-        value: '+91 9414407192',
-        href: 'https://wa.me/919414407192',
+        value: 'WhatsApp contact',
+        href: PROFILE_LINKS.whatsapp,
       },
     ],
     suggestedMessage:
@@ -135,7 +136,7 @@ const CATEGORIES: ContactCategory[] = [
         name: 'LinkedIn',
         icon: Linkedin,
         value: 'Connect',
-        href: 'https://www.linkedin.com/in/ankur-s-52686427b',
+        href: PROFILE_LINKS.linkedin,
         primary: true,
       },
     ],
@@ -153,7 +154,7 @@ const CATEGORIES: ContactCategory[] = [
         name: 'Kaggle',
         icon: Globe,
         value: 'ankur20sharma',
-        href: 'https://www.kaggle.com/ankur20sharma',
+        href: PROFILE_LINKS.kaggle,
         primary: true,
       },
     ],
@@ -170,8 +171,8 @@ const CATEGORIES: ContactCategory[] = [
       {
         name: 'Instagram',
         icon: Globe,
-        value: '@ankur__sharmaaa',
-        href: 'https://www.instagram.com/ankur__sharmaaa/',
+        value: PROFILE.profiles.instagram.username,
+        href: PROFILE_LINKS.instagram,
         primary: true,
       },
     ],
