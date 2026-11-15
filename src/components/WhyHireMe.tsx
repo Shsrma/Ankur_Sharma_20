@@ -1,44 +1,52 @@
 import { motion } from 'framer-motion';
-import { CheckCircle, Clock, Users, Award, Target, Zap } from 'lucide-react';
+import { CheckCircle, Clock, Users, Award, Target, Zap, Download, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { PROFILE_LINKS } from '@/data/profile';
 
 const WhyHireMe = () => {
   const benefits = [
     {
       icon: CheckCircle,
-      title: "Proven Results",
-      description: "Successfully delivered 50+ projects with 98% client satisfaction rate",
-      color: "text-green-500"
-    },
-    {
-      icon: Clock,
-      title: "Quick Delivery",
-      description: "Average project completion time 30% faster than industry standard",
-      color: "text-blue-500"
-    },
-    {
-      icon: Users,
-      title: "Great Communication",
-      description: "Daily updates and clear communication throughout the project lifecycle",
-      color: "text-purple-500"
-    },
-    {
-      icon: Award,
-      title: "Award Winning",
-      description: "Recognized for excellence in hackathons and coding competitions",
-      color: "text-yellow-500"
+      title: 'Full Stack Engineering',
+      description:
+        'Hands-on experience building production-ready applications with MongoDB, Express.js, React.js, Node.js, and TypeScript.',
+      color: 'text-green-500',
     },
     {
       icon: Target,
-      title: "Problem Solver",
-      description: "Analytical approach to complex technical challenges",
-      color: "text-red-500"
+      title: 'Core CS Foundations',
+      description:
+        'Solid grounding in Data Structures, Algorithms, DBMS, Operating Systems, and Object-Oriented System Design.',
+      color: 'text-blue-500',
     },
     {
       icon: Zap,
-      title: "Fast Learner",
-      description: "Quickly adapt to new technologies and frameworks",
-      color: "text-cyan-500"
-    }
+      title: 'AI & Data Science',
+      description:
+        'Practical experience implementing machine learning classifiers, anomaly detection, and data preprocessing pipelines.',
+      color: 'text-purple-500',
+    },
+    {
+      icon: Award,
+      title: 'Continuous Learner',
+      description:
+        'Holder of 8+ industry certifications including IBM Cyber Security, Coursera Data Analytics, and NPTEL credentials.',
+      color: 'text-yellow-500',
+    },
+    {
+      icon: Clock,
+      title: 'Agile & Collaborative',
+      description:
+        'Experience across remote and on-site internships, delivering features with Git version control and prompt communication.',
+      color: 'text-cyan-500',
+    },
+    {
+      icon: Users,
+      title: 'Security-Minded Developer',
+      description:
+        'Focus on secure authentication (JWT), defensive input validation, cryptographic hashing, and safe session handling.',
+      color: 'text-red-500',
+    },
   ];
 
   return (
@@ -51,9 +59,9 @@ const WhyHireMe = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Why Hire Me?</h2>
+          <h2 className="section-title">Why Work With Me?</h2>
           <p className="section-subtitle">
-            I bring more than just code - I deliver solutions that drive business growth
+            Reliable engineering, disciplined problem-solving, and practical development skills
           </p>
         </motion.div>
 
@@ -69,7 +77,9 @@ const WhyHireMe = () => {
               whileHover={{ scale: 1.02, y: -5 }}
             >
               <div className="flex items-start gap-4">
-                <div className={`p-3 rounded-xl bg-background/50 ${benefit.color} group-hover:scale-110 transition-transform`}>
+                <div
+                  className={`p-3 rounded-xl bg-background/50 ${benefit.color} group-hover:scale-110 transition-transform`}
+                >
                   <benefit.icon className="w-6 h-6" />
                 </div>
                 <div className="flex-1">
@@ -94,25 +104,22 @@ const WhyHireMe = () => {
           transition={{ delay: 0.8, duration: 0.6 }}
         >
           <div className="glass-card p-8 border-primary/20 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold mb-4">
-              Ready to build something amazing together?
-            </h3>
+            <h3 className="text-2xl font-bold mb-4">Looking for a Dedicated Software Engineer?</h3>
             <p className="text-muted-foreground mb-6 leading-relaxed">
-              I'm currently available for freelance projects and full-time opportunities. 
-              Let's discuss how my skills can help your business achieve its goals.
+              I am actively seeking software engineering, full-stack developer, and AI/ML entry-level
+              or internship opportunities. Let's discuss how my skills can contribute to your team.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
+              <Link to="/contact" className="primary-button gap-2">
+                <Mail className="w-4 h-4" />
+                Get in Touch
+              </Link>
               <a
-                href="/contact"
-                className="primary-button gap-2"
-              >
-                Schedule a Call
-              </a>
-              <a
-                href="/Ankur_Sharma-ResumeD.pdf"
-                download="AnkurSharma-Resume.pdf"
+                href={PROFILE_LINKS.resume}
+                download={PROFILE_LINKS.resumeDownloadName}
                 className="magnetic-button gap-2"
               >
+                <Download className="w-4 h-4" />
                 Download Resume
               </a>
             </div>

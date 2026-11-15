@@ -37,7 +37,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
             <div className="text-center">
               <h1 className="text-4xl font-bold text-red-500 mb-4">Oops!</h1>
               <p className="text-gray-300 mb-2">Something went wrong</p>
-              {process.env.NODE_ENV === 'development' && (
+              {import.meta.env.DEV && (
                 <pre className="mt-4 p-4 bg-slate-800 rounded text-left text-red-400 text-sm overflow-auto">
                   {this.state.error?.message}
                 </pre>

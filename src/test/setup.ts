@@ -1,4 +1,35 @@
 import '@testing-library/jest-dom';
+import React from 'react';
+import { vi } from 'vitest';
+
+// Mock framer-motion to prevent JSDOM cssstyle split parsing errors during frameloop
+vi.mock('framer-motion', async () => {
+  const actual = await vi.importActual<typeof import('framer-motion')>('framer-motion');
+  const customMotion = new Proxy(actual.motion, {
+    get: (_target, prop: string) => {
+      return ({ children, ...props }: any) => {
+        const {
+          initial: _i,
+          animate: _a,
+          exit: _e,
+          transition: _tr,
+          whileHover: _wh,
+          whileTap: _wt,
+          whileInView: _wv,
+          viewport: _vp,
+          ...rest
+        } = props;
+        return React.createElement(prop, rest, children);
+      };
+    },
+  });
+
+  return {
+    ...actual,
+    motion: customMotion,
+    AnimatePresence: ({ children }: any) => children,
+  };
+});
 
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
@@ -73,3 +104,20 @@ global.ResizeObserver = class ResizeObserver {
   observe() {}
   unobserve() {}
 } as unknown as typeof ResizeObserver;
+
+// Safe CSSStyleDeclaration.prototype.setProperty patch for JSDOM & Framer Motion
+if (typeof CSSStyleDeclaration !== 'undefined') {
+  const originalSetProperty = CSSStyleDeclaration.prototype.setProperty;
+  CSSStyleDeclaration.prototype.setProperty = function (
+    property: string,
+    value: string | null,
+    priority?: string
+  ) {
+    if (value === undefined || value === null) return;
+    try {
+      originalSetProperty.call(this, property, String(value), priority);
+    } catch {
+      // ignore JSDOM style parse issue
+    }
+  };
+}

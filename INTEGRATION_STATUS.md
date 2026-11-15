@@ -1,93 +1,97 @@
-# Integration Status
+# INTEGRATION STATUS MATRIX
 
-## Current Status Overview
+**Portfolio:** Ankur Sharma — Smart Professional Portfolio 2.0  
+**Target Profile:** Computer Science Engineer | Full Stack Developer | AI/ML Enthusiast  
+**Date:** November 15, 2026  
 
-| Platform | Status | Notes |
-| --- | --- | --- |
-| GitHub | Not yet integrated as a live data source | Public profile link exists; live repo sync not implemented |
-| LinkedIn | Public link only | URL is present; no official API integration configured |
-| Naukri | Not configured | Requires explicit profile URL confirmation |
-| Gmail | Contact email available | Public `mailto:` link is present |
-| Outlook | Public email listed in some places | Needs explicit confirmation before stronger integration |
-| DigiLocker | Not implemented | Requires explicit approved access model |
-| WhatsApp | Present | Proper `wa.me` style URL appears to be used |
-| Discord | Unverified | Requires user ID or invite URL |
+---
 
-## GitHub
-Status: Planned / partial
+## 1. Platform Integration Overview
 
-Available now:
-- Public profile URL exists in the portfolio
+| Platform | Type | Current Status | Technical Feasibility | Action Required |
+|---|---|---|---|---|
+| **GitHub** | Code & Activity | Partial / Client-side only | High (Public REST API) | Migrate to backend cached service with rate-limit shield |
+| **LinkedIn** | Professional Profile | Public Link Only | Moderate (REST API requires developer partner app) | Maintain professional link + badge; allow manual sync |
+| **Naukri** | Job Portal | Not Configured | Link Only (No public API available) | Collect public profile URL; display professional badge |
+| **Gmail** | Contact Flow | Mailto Link | High (Contact Link Only per Owner Preference) | Provide distinct `mailto:ankurbpradhan@gmail.com` CTA |
+| **Microsoft Outlook** | Contact Flow | Mailto Link | High (Contact Link Only per Owner Preference) | Provide distinct `mailto:ankurbpradhan@outlook.com` CTA |
+| **WhatsApp** | Instant Messaging | Active (`wa.me`) | High (Direct URL scheme) | Keep raw number hidden; provide formatted greeting CTA |
+| **Discord** | Developer Community | Partial (Username only) | High (Direct Invite / Profile link) | Replace generic URL with verified invite or handle copy CTA |
+| **Kaggle** | Data Science / ML | Public Link Only | Moderate (Public profile / Kaggle API) | Display verified profile badge, public notebooks & datasets |
+| **DigiLocker** | Document Verification | Not Configured | Restricted (Requires National Partner OAuth) | Support manual certificate uploads with verified credential IDs |
 
-Missing:
-- API-based public repo fetching
-- Automatic project discovery
-- Manual project override support
-- Evolving repository metadata sync
+---
 
-## LinkedIn
-Status: Public reference only
+## 2. Detailed Technical & Privacy Breakdown
 
-Available now:
-- Public profile URL present in constants and marketing content
+### A. GitHub (`https://github.com/Shsrma`)
+- **Technical Status:**
+  - Client-side fetch currently exists in `src/lib/github.ts` hitting unauthenticated endpoint `https://api.github.com/users/Shsrma/repos`.
+  - Limited to 60 requests/hour per visitor IP.
+- **Feasibility & Recommendation:**
+  - Build a backend proxy endpoint `/api/sync/github` with a 1-hour MongoDB/memory cache.
+  - Automatically fetch public repo names, descriptions, languages, star count, forks, and updated dates.
+  - Newly discovered repositories will be placed in a "Pending Approval" queue in the Owner Admin Dashboard before being displayed publicly.
+  - No GitHub personal access tokens will ever be bundled in frontend JavaScript.
 
-Missing:
-- Official API integration if approved
-- Structured experience sync or manual update process
+### B. LinkedIn (`https://www.linkedin.com/in/ankur-s-52686427b`)
+- **Technical Status:** Direct external link in `src/data/profile.ts` and `SocialLinks.tsx`.
+- **Feasibility & Recommendation:**
+  - The LinkedIn Profile API v2 requires an enterprise partner application approval for private data synchronization.
+  - **Sanctioned Approach:** Display a verified LinkedIn connection card with profile link, headline, and location. Prohibit scraping or unauthorized automation. Support manual experience synchronization via Admin Dashboard.
 
-## Naukri
-Status: Pending user input
+### C. Naukri
+- **Technical Status:** Placeholder URL in `src/data/profile.ts`.
+- **Feasibility & Recommendation:**
+  - Naukri does not provide a public developer API for candidate profiles.
+  - **Sanctioned Approach:** Add a verified public Naukri profile link once the owner provides the exact URL. Never attempt to automate login or store Naukri credentials.
 
-Missing:
-- Profile URL
-- Official integration feasibility assessment
-- Permission and privacy review
+### D. Gmail (`ankurbpradhan@gmail.com`)
+- **Technical Status:** Public `mailto:` link and optional SMTP relay on backend.
+- **Feasibility & Recommendation:**
+  - **Confirmed Owner Preference:** Strictly contact-only.
+  - Provide a quick copy button and a formatted `mailto:` link with a pre-filled subject line (`[Portfolio Inquiry] Full-Stack / Software Engineering Opportunity`).
+  - No OAuth permissions or inbox access requested or stored.
 
-## Gmail
-Status: Ready for public contact flow
+### E. Microsoft Outlook (`ankurbpradhan@outlook.com`)
+- **Technical Status:** Displayed as alternate contact.
+- **Feasibility & Recommendation:**
+  - **Confirmed Owner Preference:** Strictly contact-only.
+  - Provide a distinct Outlook contact CTA button.
+  - No Microsoft Graph OAuth or mailbox reading permissions.
 
-Available now:
-- Mailto contact channel is present
-- Contact form backend supports email sending through SMTP if configured
+### F. WhatsApp (`+91-9414407192`)
+- **Technical Status:** Formatted as `https://wa.me/919414407192`.
+- **Feasibility & Recommendation:**
+  - **Confirmed Owner Preference:** Keep the raw telephone number hidden from public text.
+  - Render an interactive "Chat on WhatsApp" button with pre-configured greeting (`Hi Ankur, I viewed your portfolio and would like to connect!`).
+  - Do not implement automated messaging.
 
-Missing:
-- Confirm final email address to display publicly
-- Review whether any additional Gmail integration is desired
+### G. Discord (`ankursharma_04180`)
+- **Technical Status:** Username listed, but URL points generically to `https://discord.com`.
+- **Feasibility & Recommendation:**
+  - Offer a one-click "Copy Discord Username (`ankursharma_04180`)" button and direct deep link (`https://discord.com/users/ankursharma_04180` or invite).
+  - No unapproved bot tokens or private Discord integrations.
 
-## Outlook
-Status: Partially referenced
+### H. Kaggle (`https://www.kaggle.com/ankur20sharma`)
+- **Technical Status:** Public profile card on `/activity` page.
+- **Feasibility & Recommendation:**
+  - Highlight verified Kaggle profile, featured datasets (Credit Card Fraud Detection), and symptom-based disease prediction notebooks.
+  - Display public status without exposing API keys.
 
-Available now:
-- Alternate email appears in content and contact setup
+### I. DigiLocker
+- **Technical Status:** Not implemented.
+- **Feasibility & Recommendation:**
+  - Official DigiLocker API integration is restricted to registered government institutions and certified educational entities.
+  - **Sanctioned Approach:** Support manual upload of verified academic and technical certificates (with certificate ID, issuing date, and verification URLs) via the Admin Dashboard.
+  - Never request DigiLocker credentials, OTPs, or Aadhaar numbers.
 
-Missing:
-- User confirmation of whether to keep it public
-- Any Microsoft Graph OAuth setup if desired
+---
 
-## DigiLocker
-Status: Not implemented
-
-Missing:
-- User authorization model
-- Approved document-sharing policy
-- Consent to any public verification links
-
-## WhatsApp
-Status: Functional public link
-
-Available now:
-- `wa.me`-style URL present in contact data
-
-Missing:
-- Optional greeting text confirmation
-- User approval to keep number public
-
-## Discord
-Status: Pending confirmation
-
-Missing:
-- Real user ID or invitation link
-- Decision on whether to expose Discord publicly
-
-## Recommendation
-The safest recommended rollout is to keep platform integrations limited to verified public links and manual content updates until the user confirms which integrations and personal details should be exposed publicly.
+## 3. Connection Status Classification Standard
+In the updated architecture, each platform is explicitly labeled with one of the following states:
+1. `Connected & Synchronized` (e.g., GitHub Public Repositories via Backend Cache)
+2. `Connected (External Profile Link)` (e.g., LinkedIn, Kaggle, WhatsApp)
+3. `Manual Verification / Upload` (e.g., IBM & Coursera Certifications, Resume PDF)
+4. `Pending Owner Input` (e.g., Naukri URL, Discord invite)
+5. `Not Available / Protected` (e.g., DigiLocker Direct API, Private Inbox Scraping)

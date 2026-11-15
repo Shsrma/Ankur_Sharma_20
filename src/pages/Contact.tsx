@@ -2,30 +2,31 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Send,
-  Briefcase,
-  Users,
-  Laptop,
-  Globe,
-  Database,
-  Coffee,
   Mail,
   Linkedin,
   Github,
   MessageSquare,
   ExternalLink,
+  ShieldCheck,
+  CheckCircle2,
+  Copy,
+  Clock,
+  Sparkles,
+  MapPin,
+  Briefcase,
+  HelpCircle,
+  Phone,
+  Check,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PROFILE, PROFILE_LINKS } from '@/data/profile';
 import { contactAPI } from '@/lib/api';
-import TopMessages from '@/components/TopMessages';
 
-// --- Types ---
 interface FormData {
   name: string;
   email: string;
-  phone: string;
+  intent: string;
   message: string;
-  recipient: 'gmail' | 'outlook' | 'both';
 }
 
 interface FormError {
@@ -33,167 +34,76 @@ interface FormError {
   message: string;
 }
 
-type CategoryId = 'hiring' | 'collaboration' | 'freelance' | 'networking' | 'data' | 'casual';
-
-interface ContactCategory {
-  id: CategoryId;
-  label: string;
-  icon: React.ElementType;
-  description: string;
-  platforms: {
-    name: string;
-    icon: React.ElementType;
-    value: string;
-    href: string;
-    primary?: boolean;
-  }[];
-  suggestedMessage: string;
-  color: string;
-}
-
-// --- Data ---
-const CATEGORIES: ContactCategory[] = [
+const INTENT_OPTIONS = [
   {
     id: 'hiring',
-    label: 'Hiring / Recruiting',
-    icon: Briefcase,
-    description: 'For full-time roles, internships, or contract opportunities.',
-    color: 'hsl(210, 100%, 50%)',
-    platforms: [
-      {
-        name: 'LinkedIn',
-        icon: Linkedin,
-        value: 'Profile',
-        href: PROFILE_LINKS.linkedin,
-        primary: true,
-      },
-      {
-        name: 'Email',
-        icon: Mail,
-        value: PROFILE.contact.primaryEmail,
-        href: `mailto:${PROFILE.contact.primaryEmail}`,
-      },
-    ],
-    suggestedMessage:
-      "Hello Ankur, I came across your portfolio and I'm reaching out regarding a potential role. I'd be happy to discuss further.",
+    label: '💼 Hiring / Opportunity',
+    placeholder: 'Hi Ankur, we have an open role / internship that matches your skills in...',
   },
   {
     id: 'collaboration',
-    label: 'Collaboration',
-    icon: Users,
-    description: 'Interested in working together on a project?',
-    color: 'hsl(270, 100%, 65%)',
-    platforms: [
-      {
-        name: 'GitHub',
-        icon: Github,
-        value: 'Shsrma',
-        href: PROFILE_LINKS.github,
-        primary: true,
-      },
-      {
-        name: 'Discord',
-        icon: MessageSquare,
-        value: PROFILE_LINKS.discordUser,
-        href: PROFILE_LINKS.discord,
-      },
-    ],
-    suggestedMessage:
-      "Hi Ankur, I reviewed your work and would be interested in collaborating on a project. Let's discuss ideas and scope.",
+    label: '🤝 Project Collaboration',
+    placeholder: 'Hello Ankur, I saw your work on SupportSphere AI and would love to collaborate on...',
   },
   {
-    id: 'freelance',
-    label: 'Freelance',
-    icon: Laptop,
-    description: 'Need a developer for your next big idea?',
-    color: 'hsl(140, 70%, 50%)',
-    platforms: [
-      {
-        name: 'Email',
-        icon: Mail,
-        value: PROFILE.contact.primaryEmail,
-        href: `mailto:${PROFILE.contact.primaryEmail}?subject=Freelance%20Inquiry`,
-        primary: true,
-      },
-      {
-        name: 'WhatsApp',
-        icon: MessageSquare,
-        value: 'WhatsApp contact',
-        href: PROFILE_LINKS.whatsapp,
-      },
-    ],
-    suggestedMessage:
-      "Hello Ankur, I'm looking for a developer for a freelance project and would like to discuss details.",
+    id: 'coffee',
+    label: '☕ Quick Chat / Connect',
+    placeholder: 'Hey Ankur, I came across your portfolio and wanted to connect and discuss...',
   },
   {
-    id: 'networking',
-    label: 'Networking',
-    icon: Globe,
-    description: "Let's connect and grow our professional network.",
-    color: 'hsl(30, 100%, 50%)',
-    platforms: [
-      {
-        name: 'LinkedIn',
-        icon: Linkedin,
-        value: 'Connect',
-        href: PROFILE_LINKS.linkedin,
-        primary: true,
-      },
-    ],
-    suggestedMessage:
-      "Hi Ankur, I'd like to connect professionally and stay in touch regarding future opportunities.",
+    id: 'general',
+    label: '💡 General Inquiry',
+    placeholder: 'Hi Ankur, I had a question regarding...',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'What types of roles are you looking for?',
+    a: 'I am actively seeking Full-Stack Developer (React, Node.js, Laravel), Software Development Engineer (SDE), and AI/ML roles (Internships or Full-Time).',
   },
   {
-    id: 'data',
-    label: 'Data / ML',
-    icon: Database,
-    description: 'Discussing datasets, models, or Kaggle competitions.',
-    color: 'hsl(190, 100%, 50%)',
-    platforms: [
-      {
-        name: 'Kaggle',
-        icon: Globe,
-        value: 'ankur20sharma',
-        href: PROFILE_LINKS.kaggle,
-        primary: true,
-      },
-    ],
-    suggestedMessage:
-      'Hello Ankur, I came across your Kaggle profile and would love to connect regarding data science or ML topics.',
+    q: 'Are you open to remote work or relocation?',
+    a: 'Yes! I am fully equipped for remote work across timezones and also open to on-site roles in major tech hubs (Bengaluru, NCR/Delhi, Pune, Jaipur, etc.).',
   },
   {
-    id: 'casual',
-    label: 'Casual',
-    icon: Coffee,
-    description: "Just want to say hi? I'm always up for a chat.",
-    color: 'hsl(330, 100%, 60%)',
-    platforms: [
-      {
-        name: 'Instagram',
-        icon: Globe,
-        value: PROFILE.profiles.instagram.username,
-        href: PROFILE_LINKS.instagram,
-        primary: true,
-      },
-    ],
-    suggestedMessage: 'Hey Ankur, just wanted to connect and say hello 🙂',
+    q: 'How fast can I expect a response?',
+    a: 'I typically reply to emails and messages within 12–24 hours. For urgent inquiries, reach out directly via WhatsApp or LinkedIn.',
   },
 ];
 
 const Contact = () => {
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId | null>(null);
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
-    phone: '',
-    message: '',
-    recipient: 'both',
+    intent: 'hiring',
+    message: INTENT_OPTIONS[0].placeholder,
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const [formErrors, setFormErrors] = useState<FormError[]>([]);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(PROFILE.contact.primaryEmail);
+    setCopiedEmail(true);
+    toast.success('Email copied to clipboard!', {
+      description: PROFILE.contact.primaryEmail,
+    });
+    setTimeout(() => setCopiedEmail(false), 2500);
+  };
+
+  const handleIntentChange = (intentId: string) => {
+    const selected = INTENT_OPTIONS.find((opt) => opt.id === intentId);
+    setFormData((prev) => ({
+      ...prev,
+      intent: intentId,
+      message: selected ? selected.placeholder : prev.message,
+    }));
+  };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -202,27 +112,62 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Client-side quick check
+    const errors: FormError[] = [];
+    if (!formData.name.trim()) {
+      errors.push({ field: 'name', message: 'Please enter your name.' });
+    }
+    if (!formData.email.trim() || !formData.email.includes('@')) {
+      errors.push({ field: 'email', message: 'Please enter a valid email address.' });
+    }
+    if (!formData.message.trim() || formData.message.length < 10) {
+      errors.push({ field: 'message', message: 'Please enter a message (at least 10 characters).' });
+    }
+
+    if (errors.length > 0) {
+      setFormErrors(errors);
+      toast.error('Please check the highlighted fields');
+      return;
+    }
+
     setIsSubmitting(true);
     setFormErrors([]);
 
     try {
-      const response = await contactAPI.submit(formData);
+      // Map to backend schema
+      const payload = {
+        name: formData.name,
+        email: formData.email,
+        phone: '',
+        message: `[Intent: ${formData.intent.toUpperCase()}]\n\n${formData.message}`,
+        recipient: 'both' as const,
+      };
+
+      const response = await contactAPI.submit(payload);
 
       if (response.success) {
-        toast.success('Message sent successfully!', {
-          description: "Thank you for reaching out. I'll get back to you soon.",
+        setIsSubmitted(true);
+        toast.success('Message received!', {
+          description: "Thank you for reaching out. I'll get back to you shortly.",
         });
-        setFormData({ name: '', email: '', phone: '', message: '', recipient: 'both' });
       } else if (response.errors && response.errors.length > 0) {
         setFormErrors(response.errors);
         toast.error('Please fix the errors below');
       } else {
-        toast.error(response.message || 'Failed to send message');
+        // Graceful fallback: trigger mailto if backend endpoint is unavailable
+        window.location.href = `mailto:${PROFILE.contact.primaryEmail}?subject=${encodeURIComponent(
+          `Inquiry from ${formData.name}`
+        )}&body=${encodeURIComponent(formData.message)}`;
+        setIsSubmitted(true);
       }
     } catch (error) {
-      console.error('Form submission error:', error);
-      const errorMessage = error instanceof Error ? error.message : 'An error occurred';
-      toast.error(`Send failed: ${errorMessage}`);
+      console.warn('Backend contact route offline, offering direct mailto fallback:', error);
+      // Graceful fallback to client mailto
+      window.location.href = `mailto:${PROFILE.contact.primaryEmail}?subject=${encodeURIComponent(
+        `Portfolio Inquiry from ${formData.name}`
+      )}&body=${encodeURIComponent(formData.message)}`;
+      setIsSubmitted(true);
     } finally {
       setIsSubmitting(false);
     }
@@ -232,330 +177,398 @@ const Contact = () => {
     return formErrors.find((err) => err.field === fieldName)?.message;
   };
 
-  // Helper to pre-fill message based on category
-  const applySuggestedMessage = (msg: string) => {
-    setFormData((prev) => ({ ...prev, message: msg }));
-    toast.info('Message template applied!');
-  };
-
   return (
-    <div className="min-h-screen pt-24 pb-16 px-6">
+    <div className="min-h-screen pt-28 pb-20 px-4 sm:px-6 cyber-grid-bg relative overflow-hidden">
+      {/* Ambient Radial Glowing Pools */}
+      <div className="absolute top-20 left-1/3 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-20 right-1/4 w-80 h-80 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none -z-10" />
+
       <div className="container mx-auto max-w-6xl">
-        {/* Header */}
+        {/* Friendly Approachable Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <h1 className="section-title">Get In Touch</h1>
-          <p className="section-subtitle">Let's build something amazing together</p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-12 gap-12 text-left">
-          {/* Left Column: Category Selection (7 columns) */}
-          <div className="lg:col-span-7 space-y-8">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.2 }}
-            >
-              <h2 className="text-xl md:text-2xl font-display font-bold mb-4 sm:mb-6 flex items-center gap-3">
-                <span className="text-primary">01.</span>
-                How would you like to connect?
-              </h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
-                {CATEGORIES.map((category, index) => (
-                  <motion.button
-                    key={category.id}
-                    onClick={() =>
-                      setSelectedCategory(selectedCategory === category.id ? null : category.id)
-                    }
-                    className={`p-3 sm:p-4 rounded-xl border text-left transition-all duration-300 relative overflow-hidden group ${
-                      selectedCategory === category.id
-                        ? 'bg-primary/10 border-primary shadow-[0_0_20px_hsl(var(--glow-cyan)/0.3)]'
-                        : 'bg-muted/30 border-border/50 hover:border-primary/50 hover:bg-muted/50'
-                    }`}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                  >
-                    <div className="flex items-start gap-3 relative z-10">
-                      <div
-                        className={`p-2 rounded-lg bg-background/50 text-${category.id === 'hiring' ? 'blue' : 'primary'}-500`}
-                      >
-                        <category.icon className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: category.color }} />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-foreground text-sm sm:text-base">{category.label}</h3>
-                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{category.description}</p>
-                      </div>
-                    </div>
-                  </motion.button>
-                ))}
-              </div>
-
-              {/* Selected Category Details */}
-              <AnimatePresence mode="wait">
-                {selectedCategory && (
-                  <motion.div
-                    key={selectedCategory}
-                    initial={{ opacity: 0, height: 0, y: 20 }}
-                    animate={{ opacity: 1, height: 'auto', y: 0 }}
-                    exit={{ opacity: 0, height: 0, y: -20 }}
-                    transition={{ duration: 0.3 }}
-                    className="mt-6 sm:mt-8 overflow-hidden"
-                  >
-                    <div className="glass-card p-4 sm:p-6 border-primary/20">
-                      <div className="flex items-center justify-between mb-4 sm:mb-6">
-                        <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2">
-                          <span className="text-primary">Next Steps:</span>
-                          {CATEGORIES.find((c) => c.id === selectedCategory)?.label}
-                        </h3>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6">
-                        {CATEGORIES.find((c) => c.id === selectedCategory)?.platforms.map(
-                          (platform) => (
-                            <a
-                              key={platform.name}
-                              href={platform.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="flex items-center gap-2 sm:gap-3 p-3 sm:p-4 rounded-xl bg-background/50 border border-border/50 hover:border-primary/50 transition-all group"
-                            >
-                              <platform.icon className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                              <div>
-                                <p className="text-xs sm:text-sm text-muted-foreground font-medium uppercase tracking-wider">
-                                  {platform.name}
-                                </p>
-                                <p className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                                  {platform.value}
-                                </p>
-                              </div>
-                              <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4 ml-auto text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                            </a>
-                          ),
-                        )}
-                      </div>
-
-                      <div className="bg-muted/30 p-3 sm:p-4 rounded-xl border border-border/50">
-                        <div className="flex items-center justify-between mb-2">
-                          <p className="text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                            Suggested Message
-                          </p>
-                          <button
-                            onClick={() =>
-                              applySuggestedMessage(
-                                CATEGORIES.find((c) => c.id === selectedCategory)
-                                  ?.suggestedMessage || "",
-                              )
-                            }
-                            className="text-xs sm:text-sm text-primary hover:underline font-medium"
-                          >
-                            Use this template ↓
-                          </button>
-                        </div>
-                        <p className="text-xs sm:text-sm italic text-muted-foreground/80">
-                          "{CATEGORIES.find((c) => c.id === selectedCategory)?.suggestedMessage}"
-                        </p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-
-            {/* Documents Section */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5 }}
-              className="glass-card p-6 border-primary/20"
-            >
-              <h2 className="text-xl font-display font-bold mb-4 flex items-center gap-3">
-                <span className="text-primary">02.</span>
-                Documents & Resources
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  href="/Ankur_Sharma_FlowCV_Resume_2026-05-09.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-background/50 border border-border/50 hover:border-primary/50 transition-all group"
-                >
-                  <Briefcase className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Resume</p>
-                    <p className="text-xs text-muted-foreground">PDF Document</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-                <a
-                  href="/Internshsip .pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-background/50 border border-border/50 hover:border-primary/50 transition-all group"
-                >
-                  <Laptop className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Internship Certificate</p>
-                    <p className="text-xs text-muted-foreground">PDF Document</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-                <a
-                  href="/IBMCEP PBELCS231IN Certificate _ IBMMooc.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-background/50 border border-border/50 hover:border-primary/50 transition-all group"
-                >
-                  <Database className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">IBM Cyber Security</p>
-                    <p className="text-xs text-muted-foreground">PDF Document</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-                <a
-                  href="/Certificate.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 p-3 rounded-xl bg-background/50 border border-border/50 hover:border-primary/50 transition-all group"
-                >
-                  <Globe className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                  <div className="flex-1">
-                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">Other Certificates</p>
-                    <p className="text-xs text-muted-foreground">PDF Document</p>
-                  </div>
-                  <ExternalLink className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Recent Messages Section */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.6 }}
-            >
-              <TopMessages />
-            </motion.div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/30 text-emerald-300 text-xs font-mono mb-4">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+            <span>OPEN FOR OPPORTUNITIES & COLLABORATIONS</span>
           </div>
 
-          {/* Right Column: Contact Form (5 columns) */}
-          <div className="lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 }}
-              className="sticky top-20 lg:top-24"
-            >
-              <div className="glass-card p-6 sm:p-8 border-primary/10">
-                <h2 className="text-xl md:text-2xl font-display font-bold mb-4 sm:mb-6 flex items-center gap-3">
-                  <span className="text-primary">02.</span>
-                  Send a Message
-                </h2>
+          <h1 className="text-3xl sm:text-5xl font-display font-black tracking-tight text-foreground mb-3">
+            Let's Start a Conversation
+          </h1>
 
-                <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                  {/* Name */}
-                  <div className="space-y-1">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Whether you have an internship or full-time opening, an exciting project in mind,
+            or simply want to discuss tech, my inbox is always open.
+          </p>
+        </motion.div>
+
+        {/* 1-CLICK INSTANT DIRECT CONNECT CHANNELS */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.15, duration: 0.5 }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12"
+        >
+          {/* Channel 1: WhatsApp Direct */}
+          <a
+            href={PROFILE.contact.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-panel p-5 rounded-2xl border border-emerald-500/30 hover:border-emerald-400 hover:shadow-[0_0_25px_rgba(16,185,129,0.3)] transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-10 h-10 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <MessageSquare className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/30">
+                  Fastest
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-foreground text-base">WhatsApp Chat</h3>
+              <p className="text-xs text-muted-foreground mt-1">
+                Instant direct chat for quick questions or role inquiries.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
+              <span>Send Message</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </div>
+          </a>
+
+          {/* Channel 2: Direct Email */}
+          <div className="glass-panel p-5 rounded-2xl border border-cyan-500/30 hover:border-cyan-400 hover:shadow-[0_0_25px_rgba(0,229,255,0.3)] transition-all duration-300 group flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/40 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-900 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400 flex items-center gap-1"
+                  title="Copy email"
+                >
+                  {copiedEmail ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                  <span>{copiedEmail ? 'Copied' : 'Copy'}</span>
+                </button>
+              </div>
+              <h3 className="font-display font-bold text-foreground text-base">Primary Email</h3>
+              <p className="text-xs font-mono text-muted-foreground mt-1 truncate">
+                {PROFILE.contact.primaryEmail}
+              </p>
+            </div>
+            <a
+              href={`mailto:${PROFILE.contact.primaryEmail}?subject=Project%20Inquiry%20/%20Opportunity`}
+              className="mt-4 flex items-center gap-1.5 text-xs font-mono text-cyan-400 group-hover:translate-x-1 transition-transform"
+            >
+              <span>Compose Mail</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
+
+          {/* Channel 3: LinkedIn */}
+          <a
+            href={PROFILE_LINKS.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-panel p-5 rounded-2xl border border-blue-500/30 hover:border-blue-400 hover:shadow-[0_0_25px_rgba(59,130,246,0.3)] transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-10 h-10 rounded-xl bg-blue-950/80 border border-blue-500/40 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Linkedin className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-500/30">
+                  Network
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-foreground text-base">LinkedIn Profile</h3>
+              <p className="text-xs text-muted-foreground mt-1">
+                View recommendations, connect, or send an InMail.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-mono text-blue-400 group-hover:translate-x-1 transition-transform">
+              <span>Connect Now</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </div>
+          </a>
+
+          {/* Channel 4: GitHub */}
+          <a
+            href={PROFILE_LINKS.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="glass-panel p-5 rounded-2xl border border-purple-500/30 hover:border-purple-400 hover:shadow-[0_0_25px_rgba(168,85,247,0.3)] transition-all duration-300 group flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between mb-3">
+                <div className="w-10 h-10 rounded-xl bg-purple-950/80 border border-purple-500/40 text-purple-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                  <Github className="w-5 h-5" />
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-500/30">
+                  Codebase
+                </span>
+              </div>
+              <h3 className="font-display font-bold text-foreground text-base">GitHub Repos</h3>
+              <p className="text-xs text-muted-foreground mt-1">
+                Review source code, pull requests, and commit history.
+              </p>
+            </div>
+            <div className="mt-4 flex items-center gap-1.5 text-xs font-mono text-purple-400 group-hover:translate-x-1 transition-transform">
+              <span>View Profile</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </div>
+          </a>
+        </motion.div>
+
+        {/* TWO-COLUMN SECTION: Form + Reassurance / FAQ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* LEFT 7 COLS: Approachable Message Form */}
+          <motion.div
+            className="lg:col-span-7 glass-panel p-6 sm:p-8 rounded-3xl border border-cyan-500/30 shadow-[0_15px_40px_rgba(0,0,0,0.5)]"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.25, duration: 0.5 }}
+          >
+            <div className="mb-6">
+              <h2 className="text-xl sm:text-2xl font-display font-bold text-foreground mb-1">
+                Send a Direct Note
+              </h2>
+              <p className="text-xs sm:text-sm text-muted-foreground">
+                Drop your message below. It dispatches directly to my primary inbox.
+              </p>
+            </div>
+
+            {isSubmitted ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="py-12 text-center space-y-4"
+              >
+                <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto shadow-[0_0_25px_rgba(16,185,129,0.4)]">
+                  <CheckCircle2 className="w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-display font-bold text-foreground">
+                  Thank You for Reaching Out!
+                </h3>
+                <p className="text-sm text-muted-foreground max-w-md mx-auto">
+                  Your message has been dispatched to my inbox. I usually review messages daily and
+                  will get back to you shortly.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsSubmitted(false);
+                    setFormData({
+                      name: '',
+                      email: '',
+                      intent: 'hiring',
+                      message: INTENT_OPTIONS[0].placeholder,
+                    });
+                  }}
+                  className="mt-4 px-5 py-2 rounded-xl bg-slate-900 border border-cyan-500/30 text-cyan-300 font-mono text-xs hover:border-cyan-400 transition-colors"
+                >
+                  Send Another Message
+                </button>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Intent Selector Chips */}
+                <div>
+                  <label className="block text-xs font-mono text-muted-foreground uppercase mb-2">
+                    What would you like to discuss?
+                  </label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {INTENT_OPTIONS.map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => handleIntentChange(opt.id)}
+                        className={`px-3 py-2 rounded-xl text-left text-xs font-mono transition-all border ${
+                          formData.intent === opt.id
+                            ? 'bg-cyan-950/80 border-cyan-400 text-cyan-200 shadow-[0_0_15px_rgba(0,229,255,0.3)] font-semibold'
+                            : 'bg-slate-950/50 border-cyan-500/20 text-muted-foreground hover:border-cyan-500/40 hover:text-white'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Name & Email Inputs */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-mono text-muted-foreground uppercase mb-1.5">
+                      Your Name
+                    </label>
                     <input
                       type="text"
                       name="name"
+                      placeholder="e.g. Alex Morgan"
                       value={formData.name}
                       onChange={handleChange}
-                      required
-                      placeholder="Your Name"
-                      className={`w-full px-4 py-3 sm:py-4 rounded-xl bg-muted/50 border transition-all outline-none text-sm sm:text-base ${
+                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors ${
                         getFieldError('name')
-                          ? 'border-red-500'
-                          : 'border-border focus:border-primary'
+                          ? 'border-red-500 focus:border-red-400'
+                          : 'border-cyan-500/30 focus:border-cyan-400'
                       }`}
                     />
                     {getFieldError('name') && (
-                      <p className="text-red-500 text-xs">{getFieldError('name')}</p>
+                      <span className="text-[11px] text-red-400 mt-1 block font-mono">
+                        {getFieldError('name')}
+                      </span>
                     )}
                   </div>
 
-                  {/* Email */}
-                  <div className="space-y-1">
+                  <div>
+                    <label className="block text-xs font-mono text-muted-foreground uppercase mb-1.5">
+                      Your Email Address
+                    </label>
                     <input
                       type="email"
                       name="email"
+                      placeholder="e.g. alex@company.com"
                       value={formData.email}
                       onChange={handleChange}
-                      required
-                      placeholder="Email Address"
-                      className={`w-full px-4 py-3 sm:py-4 rounded-xl bg-muted/50 border transition-all outline-none text-sm sm:text-base ${
+                      className={`w-full px-4 py-2.5 rounded-xl bg-slate-950/80 border text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors ${
                         getFieldError('email')
-                          ? 'border-red-500'
-                          : 'border-border focus:border-primary'
+                          ? 'border-red-500 focus:border-red-400'
+                          : 'border-cyan-500/30 focus:border-cyan-400'
                       }`}
                     />
                     {getFieldError('email') && (
-                      <p className="text-red-500 text-xs">{getFieldError('email')}</p>
+                      <span className="text-[11px] text-red-400 mt-1 block font-mono">
+                        {getFieldError('email')}
+                      </span>
                     )}
                   </div>
+                </div>
 
-                  {/* Recipient */}
-                  <div className="relative">
-                    <select
-                      name="recipient"
-                      value={formData.recipient}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 sm:py-4 rounded-xl bg-muted/50 border border-border focus:border-primary outline-none appearance-none cursor-pointer text-sm sm:text-base"
-                      aria-label="Select recipient for your message"
-                    >
-                      <option value="both">General (Send to Both)</option>
-                      <option value="gmail">Hiring/Freelance (Gmail)</option>
-                      <option value="outlook">Business/Project (Outlook)</option>
-                    </select>
+                {/* Message Field */}
+                <div>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <label className="text-xs font-mono text-muted-foreground uppercase">
+                      Message
+                    </label>
+                    <span className="text-[10px] font-mono text-cyan-400/80">
+                      Minimum 10 characters
+                    </span>
                   </div>
+                  <textarea
+                    name="message"
+                    rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
+                    className={`w-full px-4 py-3 rounded-xl bg-slate-950/80 border text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors leading-relaxed ${
+                      getFieldError('message')
+                        ? 'border-red-500 focus:border-red-400'
+                        : 'border-cyan-500/30 focus:border-cyan-400'
+                    }`}
+                  />
+                  {getFieldError('message') && (
+                    <span className="text-[11px] text-red-400 mt-1 block font-mono">
+                      {getFieldError('message')}
+                    </span>
+                  )}
+                </div>
 
-                  {/* Message */}
-                  <div className="space-y-1">
-                    <textarea
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      rows={4}
-                      placeholder="Tell me about your opportunity, project, or how we can work together..."
-                      className={`w-full px-4 py-3 sm:py-4 rounded-xl bg-muted/50 border transition-all outline-none resize-none text-sm sm:text-base ${
-                        getFieldError('message')
-                          ? 'border-red-500'
-                          : 'border-border focus:border-primary'
-                      }`}
-                    />
-                    {getFieldError('message') && (
-                      <p className="text-red-500 text-xs">{getFieldError('message')}</p>
-                    )}
-                    <p className="text-xs text-muted-foreground text-right">
-                      {formData.message.length}/5000 characters
-                    </p>
+                {/* Submit Button & Reassurance */}
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
+                    <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                    <span>Typical reply: within 12–24h</span>
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="magnetic-button w-full text-primary-foreground gap-2 disabled:opacity-50 py-3 sm:py-4 text-sm sm:text-base"
+                    className="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-display font-bold text-sm flex items-center justify-center gap-2 hover:from-cyan-400 hover:to-blue-500 shadow-[0_0_20px_rgba(0,229,255,0.4)] transition-all active:scale-95 disabled:opacity-50"
                   >
                     {isSubmitting ? (
-                      'Sending...'
+                      <span>Sending Message...</span>
                     ) : (
-                      <span className="flex items-center justify-center gap-2">
-                        Send Message <Send className="w-4 h-4 sm:w-5 sm:h-5" />
-                      </span>
+                      <>
+                        <span>Send Message</span>
+                        <Send className="w-4 h-4" />
+                      </>
                     )}
                   </button>
-                </form>
+                </div>
+              </form>
+            )}
+          </motion.div>
+
+          {/* RIGHT 5 COLS: Approachable Info, Location, FAQs & Assurance */}
+          <motion.div
+            className="lg:col-span-5 space-y-6"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.35, duration: 0.5 }}
+          >
+            {/* Location & Status Card */}
+            <div className="glass-panel p-6 rounded-3xl border border-cyan-500/25 space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-xl bg-cyan-950/80 border border-cyan-500/30 text-cyan-400">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-foreground text-sm">
+                    Location & Availability
+                  </h3>
+                  <p className="text-xs text-muted-foreground">Rajasthan, India (IST / UTC+5:30)</p>
+                </div>
               </div>
-            </motion.div>
-          </div>
+
+              <div className="space-y-2 text-xs text-muted-foreground leading-relaxed pt-2 border-t border-cyan-500/15">
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Open to Remote positions worldwide with overlapping working hours.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Open to Relocation for high-impact software engineering roles.</span>
+                </div>
+                <div className="flex items-start gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>Graduating B.Tech CSE in 2026 with 3 completed production internships.</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Privacy & Anti-Spam Guarantee */}
+            <div className="glass-panel p-5 rounded-2xl border border-cyan-500/20 flex items-start gap-3">
+              <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="text-xs text-muted-foreground leading-relaxed">
+                <span className="font-semibold text-foreground block mb-0.5">
+                  100% Confidential Communication
+                </span>
+                Your email address and message contents are never shared, published, or stored in public tables.
+              </div>
+            </div>
+
+            {/* Quick Collaboration FAQ */}
+            <div className="glass-panel p-6 rounded-3xl border border-cyan-500/25 space-y-4">
+              <div className="flex items-center gap-2 text-xs font-mono text-cyan-400">
+                <HelpCircle className="w-4 h-4" />
+                <span>FREQUENTLY ASKED QUESTIONS</span>
+              </div>
+
+              <div className="space-y-3">
+                {FAQS.map((faq, i) => (
+                  <div key={i} className="p-3 rounded-xl bg-slate-950/70 border border-cyan-500/15">
+                    <h4 className="text-xs font-bold text-foreground mb-1">{faq.q}</h4>
+                    <p className="text-[11px] text-muted-foreground leading-relaxed">{faq.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </div>

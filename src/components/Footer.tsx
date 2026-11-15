@@ -51,7 +51,7 @@ const Footer = () => {
             <div className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => (
                 <Link
-                  key={link.path}
+                  key={link.href}
                   to={link.href}
                   className="text-sm text-muted-foreground hover:text-primary transition-colors"
                 >

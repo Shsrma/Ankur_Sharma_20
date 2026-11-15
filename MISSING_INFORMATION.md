@@ -1,58 +1,71 @@
-# Missing Information Required Before Major Updates
+# MISSING INFORMATION & CLARIFICATION CHECKLIST
 
-The project already has a strong structure, but the following items must be confirmed before major portfolio changes are published.
+Before implementing major architectural changes and publishing external links, the following details require confirmation from the portfolio owner.
 
-## Required confirmations
+---
 
-### Profile and Resume Data
-- Latest resume version and date
-- Final education details, including graduation year and CGPA
-- Exact internship names, locations, and date ranges
-- Current employment or internship status
-- Final list of skills and technologies to highlight
-- List of project names, descriptions, and relevance
-- Certificates that should be public vs private
+## Group 1: Essential Immediate Inputs (Priority for Phase 1 & 2)
 
-### Public Profile Links
-- Final GitHub profile URL and whether all repos should be public-facing
-- Final LinkedIn profile URL
-- Naukri profile URL
-- WhatsApp number and preferred greeting text
-- Discord user ID or invite URL
-- Actual Snapchat handle or whether to hide it
-- Current Instagram profile handle
+### 1. Internships & Experience Alignment
+- **Resume status:** The resume (`Ankur_Sharma_FlowCV_Resume_2026-05-09.pdf`) records two internships:
+  1. *SkillFied Mentor* (MERN Stack Developer Intern, 01/2026 – 04/2026, Remote)
+  2. *InternPe* (Web Developer Intern, 06/2024 – 07/2024, Jaipur)
+- **Prompt mention:** Your prompt also mentions a third internship:
+  - *Peri Technologies Pvt Ltd* (Software Development Intern, May 2026 – August 2026, New Delhi).
+- **Question:** Should *Peri Technologies Pvt Ltd* be included as a completed internship, a current/ongoing internship, or kept pending until an updated resume is issued?
 
-### Contact Information
-- Preferred public email for portfolio contact
-- Optional business email for project inquiries
-- Preferred regional location wording for the portfolio
-- Whether phone number should be public or only available via WhatsApp/contact form
+### 2. Missing Profile Handles & URLs
+- **Naukri Profile:** What is your public Naukri profile URL? (The current codebase uses a placeholder `https://www.naukri.com/mnjuser/profile?id=&altresid`).
+- **Discord:** What is your exact Discord invite link or preferred public contact format? (Currently `username: ankursharma_04180` links to `https://discord.com`).
+- **Snapchat:** Should the Snapchat link be retained in the public footer/social bar, or removed to keep the focus strictly professional?
 
-### Experience and Projects
-- Exact project titles and status (completed / in progress / conceptual)
-- Which projects are suitable for public display
-- Whether GitHub-driven repo content should be displayed as-is or manually curated
-- Any client work that must remain private
+### 3. Certificate Proofs & Verification URLs
+- In `public/`, we verified the authentic certificate for:
+  - **IBM Cyber Security (PBEL 2.3)** with verification URL `https://courses.ibmmooc.skillsnetwork.site/certificates/37489e65c448491c9ca5ef6784b1a1c0`.
+- The following 7 certifications from your resume need verification links or PDFs:
+  1. *Excel Basics for Data Analysis* (IBM Coursera) — Currently has code `9CPN4R66KVSG`. Please confirm if this URL is valid.
+  2. *Data Visualization and Dashboards with Excel and Cognos* (IBM Coursera) — Currently has code `TEMWUAJ378ZY`. Please confirm.
+  3. *Introduction to Data Analytics* (IBM Coursera) — Currently has code `PFWPBS4274YK`. Please confirm.
+  4. *Data Visualization* (Univ. of Illinois Coursera) — Currently has code `EVQWFZ76B5NB`. Please confirm.
+  5. *Data Science Math Skills* (Duke Univ. Coursera) — Currently has code `37B8LNSFCB2G`. Please confirm.
+  6. *Business Fundamentals for Entrepreneurs* (NPTEL) — Missing verification URL/PDF.
+  7. *Management Information System* (NPTEL) — Missing verification URL/PDF.
 
-### Platform Permissions
-- Whether to enable any official GitHub metadata sync workflow
-- Whether LinkedIn API integration is desired (with explicit app permission)
-- Whether Outlook/Gmail OAuth integration should be pursued
-- Whether DigiLocker document previews are allowed and what content is approved for public display
+---
 
-## Essential questions to ask the user
-1. Can you confirm the latest resume is the single source of truth for all portfolio content?
-2. Do you want the portfolio to display only the verified public information, or should it also include private/in-progress details behind a gated or manual approval flow?
-3. Which public profile links and handles should be active and which should be hidden or omitted from the public site?
-4. Should we prioritize a manual curated project list over automatic GitHub synchronization for now?
-5. Are you comfortable enabling any official API-based integrations that require OAuth or platform-specific authorization?
-6. Do you want me to keep contact channels limited to Gmail/WhatsApp/LinkedIn only, or include Outlook and Discord as additional public channels?
-7. Do you want me to build the profile data layer around resume-first data, with the app reading from centralized source files rather than hardcoded scattered values?
+## Group 2: Project Showcase & GitHub Curation (Phase 3)
 
-## Suggested default approach
-Until the user confirms otherwise, the safest default is:
-- Use the resume as the source of truth
-- Prefer manually curated public project and certification lists
-- Keep only verified public links active
-- Avoid scraping or unofficial access to private platform data
-- Use a centralized data layer for future maintainability
+### 1. Featured Projects Order & Repository URLs
+Your resume and codebase highlight 5 primary projects:
+1. **Hybrid Blockchain Cloud Storage System** (`github.com/Shsrma/ASproject_hybrid`)
+2. **MERN Stack Authentication System** (`github.com/Shsrma/Authentication-System`)
+3. **Credit Card Fraud Detection System** (`github.com/Shsrma/CCRD`)
+4. **Disease Prediction System** (`github.com/Shsrma/Disease-Prediction`)
+5. **Real-time Chat Application** (`github.com/Shsrma/Chat-Application-AS2`)
+
+- **Question:** Are all 5 of these repositories public and ready for featured display? Do you have live demo URLs for any of them?
+
+### 2. GitHub Metadata Auto-Sync
+- Do you approve automatically syncing repository star counts, forks, and last-updated timestamps from your public GitHub (`github.com/Shsrma`), while keeping repository additions subject to your manual approval?
+
+---
+
+## Group 3: Admin & Backend Infrastructure (Phase 4 & 5)
+
+### 1. Admin Authentication
+- For the private owner dashboard (`/admin`), would you prefer email/password authentication with a secure hashed secret in the backend environment, or a one-time setup passkey?
+
+### 2. Backend Hosting Provider
+- The frontend will continue running on Netlify as requested.
+- For the backend API (which powers MongoDB caching, contact forms, and admin features), do you have a preferred free/low-cost provider (such as Render, Railway, or Netlify Functions)?
+
+---
+
+## Summary of Decisions Confirmed in Prompt
+The following items have already been confirmed by you and are treated as locked requirements:
+1. **Dual Public Email:** Display both `ankurbpradhan@gmail.com` and `ankurbpradhan@outlook.com` via contact links.
+2. **No Mailbox Scraping:** Email integration is strictly mailto/contact-only; no private inbox OAuth.
+3. **Phone Privacy:** Raw phone number is hidden from public text; WhatsApp contact button only.
+4. **Theme Default:** Dark mode default with persistent light mode option.
+5. **Update Control:** Owner approval required for sensitive updates; automatic detection for low-risk repo metadata.
+6. **Hosting:** Retain Netlify for the frontend.

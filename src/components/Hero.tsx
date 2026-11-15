@@ -1,248 +1,194 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Download, ArrowRight, Mail, Star, Users, Briefcase } from 'lucide-react';
+import { motion } from 'framer-motion';
+import {
+  Download,
+  ArrowUpRight,
+  GraduationCap,
+  Briefcase,
+  Code,
+  Award,
+  Sparkles,
+  Github,
+  Linkedin,
+  MessageCircle,
+  Database,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import profileImage from '@/assets/profile.jpeg';
 import TypingText from '@/components/TypingText';
-import SocialLinks from '@/components/SocialLinks';
+import { PROFILE, PROFILE_LINKS } from '@/data/profile';
 
 const Hero = () => {
-  const [showSocials, setShowSocials] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
 
-  const roles = ['Software Engineer', 'Web Developer', 'ML Enthusiast', 'Problem Solver'];
+  const roles = [
+    'Full Stack Developer',
+    'Computer Science Engineer',
+    'AI/ML Enthusiast',
+    'Software Engineer',
+  ];
+
+  const stats = [
+    {
+      label: 'Academic CGPA',
+      value: '7.56 / 10',
+      sub: 'Vivekananda Global Univ.',
+      icon: GraduationCap,
+    },
+    {
+      label: 'Software Internships',
+      value: '3 Organizations',
+      sub: 'Peri Tech, SkillFied, InternPe',
+      icon: Briefcase,
+    },
+    {
+      label: 'Engineered Systems',
+      value: '6+ Projects',
+      sub: 'AI/ML, MERN, Cryptography',
+      icon: Code,
+    },
+    {
+      label: 'Verified Credentials',
+      value: '8+ Certifications',
+      sub: 'Duke, UIUC, IBM, NPTEL',
+      icon: Award,
+    },
+  ];
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-20 pb-12">
-      <div className="container mx-auto">
-        <div className="flex flex-col items-center text-center">
-          {/* Profile Image */}
-          <motion.div
-            className="relative mb-6 sm:mb-8"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            {/* Outer glow ring */}
-            <motion.div
-              className="absolute -inset-3 sm:-inset-4 rounded-full"
-              style={{
-                background: 'var(--gradient-primary)',
-                opacity: 0.3,
-                filter: 'blur(15px)',
-              }}
-              animate={{
-                scale: [1, 1.1, 1],
-                opacity: [0.3, 0.5, 0.3],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            />
+    <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 pt-28 pb-16 overflow-hidden cyber-grid-bg">
+      {/* Ambient Radial Glowing Pools (Matching DevPortfolio Image 2) */}
+      <div className="absolute top-1/4 left-10 w-96 h-96 bg-cyan-500/15 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-blue-600/15 rounded-full blur-[160px] pointer-events-none -z-10" />
 
-            {/* Rotating border */}
+      <div className="container mx-auto max-w-6xl">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left Column: Greeting, Role & Action Pills */}
+          <motion.div
+            className="lg:col-span-7 flex flex-col items-start text-left"
+            initial={{ opacity: 0, x: -30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7 }}
+          >
+            {/* Availability Pill Badge */}
             <motion.div
-              className="absolute -inset-2 sm:-inset-2 rounded-full"
-              style={{
-                background:
-                  'conic-gradient(from 0deg, hsl(var(--glow-cyan)), hsl(var(--glow-violet)), hsl(var(--glow-pink)), hsl(var(--glow-cyan)))',
-                padding: '2px',
-              }}
-              animate={{ rotate: 360 }}
-              transition={{
-                duration: 8,
-                repeat: Infinity,
-                ease: 'linear',
-              }}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1, duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/70 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-6 shadow-[0_0_15px_rgba(0,229,255,0.2)]"
             >
-              <div className="w-full h-full rounded-full bg-background" />
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+              <span>AVAILABLE FOR ROLES & COLLABORATION</span>
             </motion.div>
 
-            {/* Image container */}
-            <div className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-52 md:h-52 rounded-full overflow-hidden border-4 border-background">
-              <motion.img
-                src={profileImage}
-                alt="Ankur Sharma"
-                className="w-full h-full object-cover"
-                onLoad={() => setImageLoaded(true)}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: imageLoaded ? 1 : 0 }}
-                transition={{ duration: 0.5 }}
-              />
+            {/* Main Greeting with Cursor Pipe */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-black tracking-tight text-foreground leading-[1.1] mb-4">
+              Hi, I'm <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 drop-shadow-[0_0_25px_rgba(0,229,255,0.5)]">
+                Ankur Sharma
+              </span>
+              <span className="inline-block w-1 h-[0.9em] ml-2 align-middle bg-cyan-400 animate-pulse shadow-[0_0_10px_#00e5ff]" />
+            </h1>
 
-              {/* Shimmer overlay */}
-              <motion.div
-                className="absolute inset-0 opacity-30"
-                style={{
-                  background:
-                    'linear-gradient(135deg, transparent 40%, hsl(var(--glow-cyan) / 0.4) 50%, transparent 60%)',
-                  backgroundSize: '200% 200%',
-                }}
-                animate={{
-                  backgroundPosition: ['200% 200%', '-200% -200%'],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: 'linear',
-                }}
-              />
+            {/* Dynamic Typing Subtitle */}
+            <div className="text-lg sm:text-xl text-cyan-200/90 font-medium mb-4 flex items-center gap-2">
+              <span className="text-muted-foreground font-mono">&gt;</span>
+              <TypingText texts={roles} className="text-cyan-300 font-semibold" />
+            </div>
+
+            {/* Lead Description */}
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl mb-8">
+              Computer Science Engineer with hands-on production experience across 3 software
+              internships. I craft fast, modern & scalable web applications with clean code, secure
+              architectures, and verifiable engineering impact.
+            </p>
+
+            {/* Action Buttons (Matching Image 2: View My Work & Download CV) */}
+            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-8">
+              <Link
+                to="/projects"
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold text-sm tracking-wide flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(0,229,255,0.4)] hover:shadow-[0_0_35px_rgba(0,229,255,0.7)] transition-all hover:scale-105"
+              >
+                <span>View My Work</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+
+              <a
+                href={PROFILE_LINKS.resume}
+                download={PROFILE_LINKS.resumeDownloadName}
+                className="w-full sm:w-auto px-7 py-3.5 rounded-full glass-panel hover:border-cyan-400 text-foreground hover:text-cyan-300 font-semibold text-sm flex items-center justify-center gap-2 transition-all hover:scale-105 shadow-sm"
+              >
+                <Download className="w-4 h-4 text-cyan-400" />
+                <span>Download CV</span>
+              </a>
+            </div>
+
+            {/* Social Connectivity Row */}
+            <div className="flex items-center gap-3">
+              {[
+                { icon: Github, href: PROFILE_LINKS.github, label: 'GitHub' },
+                { icon: Linkedin, href: PROFILE_LINKS.linkedin, label: 'LinkedIn' },
+                { icon: Database, href: PROFILE_LINKS.kaggle, label: 'Kaggle' },
+                { icon: MessageCircle, href: PROFILE_LINKS.whatsapp, label: 'WhatsApp' },
+              ].map((s) => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.label}
+                  className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-muted-foreground hover:text-cyan-300 hover:border-cyan-400 transition-all hover:scale-110 shadow-sm"
+                >
+                  <s.icon className="w-4 h-4" />
+                </a>
+              ))}
             </div>
           </motion.div>
 
-          {/* Greeting */}
-          <motion.p
-            className="text-base sm:text-lg md:text-xl text-muted-foreground mb-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.6 }}
-          >
-            Hello, I'm
-          </motion.p>
-
-          {/* Name */}
-          <motion.h1
-            className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-display font-bold mb-3 sm:mb-4"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="neon-text">Ankur Sharma</span>
-          </motion.h1>
-
-          {/* Typing Subtitle */}
-          <motion.h2
-            className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-medium text-muted-foreground mb-6 sm:mb-8 h-8 sm:h-10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.6 }}
-          >
-            <TypingText texts={roles} />
-            <span className="sr-only">
-              Software Engineer, Web Developer, ML Enthusiast, Problem Solver
-            </span>
-          </motion.h2>
-
-          {/* Description */}
-          <motion.p
-            className="text-muted-foreground max-w-2xl mb-8 sm:mb-10 text-sm sm:text-base md:text-lg leading-relaxed px-2"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 0.6 }}
-          >
-            B.Tech Computer Science student passionate about building innovative solutions with
-            modern technologies. Experienced in full-stack development, machine learning, and
-            creating impactful real-world applications.
-          </motion.p>
-
-          {/* Quick Stats */}
+          {/* Right Column: Visual Portrait & Floating Glass Stats Card */}
           <motion.div
-            className="flex flex-wrap justify-center gap-4 sm:gap-6 mb-8 sm:mb-10"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.7, duration: 0.6 }}
+            className="lg:col-span-5 flex flex-col items-center relative"
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-              <Briefcase className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
-              <span className="hidden xs:inline">2+ Years</span>
-              <span className="xs:hidden">2+</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-              <Users className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
-              <span className="hidden xs:inline">50+ Happy</span>
-              <span className="xs:hidden">50+</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-              <Star className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
-              <span>5.0</span>
-            </div>
-          </motion.div>
-
-          {/* Buttons */}
-          <motion.div
-            className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8 w-full max-w-sm mx-auto sm:max-w-none"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-          >
-            <motion.a
-              href="/Ankur_Sharma-ResumeD.pdf"
-              download="AnkurSharma-Resume.pdf"
-              className="magnetic-button text-primary-foreground gap-2 w-full sm:w-auto justify-center"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Download className="w-4 h-4 sm:w-5 sm:h-5" />
-              <span className="text-sm sm:text-base">Download Resume</span>
-            </motion.a>
-
-            <Link to="/contact" className="w-full sm:w-auto">
-              <motion.button
-                className="primary-button gap-2 w-full justify-center"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <Mail className="w-4 h-4 sm:w-5 sm:h-5" />
-                <span className="text-sm sm:text-base">Get In Touch</span>
-              </motion.button>
-            </Link>
-
-            <motion.button
-              onClick={() => setShowSocials(!showSocials)}
-              className="ghost-button gap-2 w-full sm:w-auto justify-center"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <span className="text-sm sm:text-base">Connect With Me</span>
-              <motion.span
-                animate={{ rotate: showSocials ? 90 : 0 }}
-                transition={{ duration: 0.3 }}
-              >
-                <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
-              </motion.span>
-            </motion.button>
-          </motion.div>
-
-          {/* Social Links */}
-          <AnimatePresence>
-            {showSocials && (
-              <motion.div
-                initial={{ opacity: 0, y: -20, height: 0 }}
-                animate={{ opacity: 1, y: 0, height: 'auto' }}
-                exit={{ opacity: 0, y: -20, height: 0 }}
-                transition={{ duration: 0.3 }}
-                className="mb-8"
-              >
-                <SocialLinks variant="expanded" />
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          {/* Scroll Indicator */}
-          <motion.div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, y: [0, 10, 0] }}
-            transition={{
-              opacity: { delay: 1.5 },
-              y: { duration: 1.5, repeat: Infinity, ease: 'easeInOut' },
-            }}
-          >
-            <Link
-              to="/about"
-              className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-            >
-              <span className="text-sm">Explore More</span>
-              <div className="w-6 h-10 rounded-full border-2 border-current flex justify-center pt-2">
-                <motion.div
-                  className="w-1.5 h-1.5 rounded-full bg-current"
-                  animate={{ y: [0, 16, 0] }}
-                  transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+            {/* Portrait with Glowing Glass Rim */}
+            <div className="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-2 glass-panel border-2 border-cyan-400/40 shadow-[0_0_50px_rgba(0,229,255,0.3)] mb-6">
+              <div className="w-full h-full rounded-full overflow-hidden border-2 border-cyan-500/30">
+                <img
+                  src={profileImage}
+                  alt={PROFILE.fullName}
+                  className="w-full h-full object-cover"
+                  onLoad={() => setImageLoaded(true)}
                 />
               </div>
-            </Link>
+
+              {/* Pulsing Beacon Ring */}
+              <div className="absolute inset-0 rounded-full border border-cyan-400/50 animate-ping opacity-25 pointer-events-none" />
+            </div>
+
+            {/* Floating Glassmorphic Credentials Matrix (Matching Image 2 Right Stats) */}
+            <div className="w-full max-w-md glass-panel p-5 rounded-2xl border border-cyan-500/25 shadow-[0_15px_35px_rgba(0,0,0,0.5)]">
+              <div className="grid grid-cols-2 gap-3.5">
+                {stats.map((s) => (
+                  <div
+                    key={s.label}
+                    className="p-3 rounded-xl bg-slate-950/50 border border-cyan-500/15 hover:border-cyan-500/40 transition-colors"
+                  >
+                    <div className="flex items-center gap-2 text-cyan-400 mb-1">
+                      <s.icon className="w-4 h-4" />
+                      <span className="text-[10px] uppercase font-mono text-muted-foreground truncate">
+                        {s.label}
+                      </span>
+                    </div>
+                    <div className="text-base sm:text-lg font-display font-bold text-foreground">
+                      {s.value}
+                    </div>
+                    <div className="text-[10px] text-muted-foreground truncate mt-0.5">{s.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

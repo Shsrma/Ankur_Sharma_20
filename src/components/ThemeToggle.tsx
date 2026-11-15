@@ -1,134 +1,102 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Sun, Moon } from 'lucide-react';
+import { Sun, Moon, CloudSun, Sparkles } from 'lucide-react';
+import { toast } from 'sonner';
 
-const ThemeToggle = () => {
-  const [isDark, setIsDark] = useState(true);
+export type ThemeMode = 'dark' | 'twilight' | 'light';
+
+const ThemeToggle: React.FC = () => {
+  const [currentTheme, setCurrentTheme] = useState<ThemeMode>('dark');
 
   useEffect(() => {
-    // Check for saved theme preference or system preference
-    const savedTheme = localStorage.getItem('theme');
-    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-    const shouldBeDark = savedTheme ? savedTheme === 'dark' : systemPrefersDark;
-    setIsDark(shouldBeDark);
-
-    if (shouldBeDark) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        const saved = window.localStorage.getItem('theme') as ThemeMode | null;
+        if (saved === 'twilight' || saved === 'light' || saved === 'dark') {
+          applyTheme(saved, false);
+        } else {
+          applyTheme('dark', false);
+        }
+      }
+    } catch {
+      applyTheme('dark', false);
     }
   }, []);
 
-  const toggleTheme = () => {
-    const newIsDark = !isDark;
-    setIsDark(newIsDark);
+  const applyTheme = (theme: ThemeMode, notify = true) => {
+    setCurrentTheme(theme);
+    if (typeof document !== 'undefined') {
+      document.documentElement.classList.remove('dark', 'twilight');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+      } else if (theme === 'twilight') {
+        document.documentElement.classList.add('twilight');
+      }
+      // 'light' has neither class and uses :root tokens
+    }
 
-    if (newIsDark) {
-      document.documentElement.classList.add('dark');
-      localStorage.setItem('theme', 'dark');
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.setItem('theme', theme);
+      }
+    } catch {}
+
+    if (notify) {
+      const labels = {
+        dark: 'Cyber Midnight Dark Theme',
+        twilight: 'Twilight Dusk Sapphire Theme',
+        light: 'Celestial Azure Light Theme',
+      };
+      toast.info(labels[theme], { duration: 1500 });
+    }
+  };
+
+  const cycleTheme = () => {
+    if (currentTheme === 'dark') {
+      applyTheme('twilight');
+    } else if (currentTheme === 'twilight') {
+      applyTheme('light');
     } else {
-      document.documentElement.classList.remove('dark');
-      localStorage.setItem('theme', 'light');
+      applyTheme('dark');
     }
   };
 
   return (
-    <motion.button
-      onClick={toggleTheme}
-      className="relative w-14 h-8 rounded-full p-1 transition-colors duration-300"
-      style={{
-        background: isDark
-          ? 'linear-gradient(135deg, hsl(222 47% 15%), hsl(270 30% 20%))'
-          : 'linear-gradient(135deg, hsl(200 100% 90%), hsl(40 100% 90%))',
-        boxShadow: isDark
-          ? '0 0 20px hsl(var(--glow-violet) / 0.3), inset 0 0 10px hsl(var(--glow-cyan) / 0.2)'
-          : '0 4px 15px hsl(40 100% 50% / 0.3)',
-      }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      aria-label="Toggle theme"
-    >
-      {/* Track stars for dark mode */}
-      {isDark && (
-        <motion.div
-          className="absolute inset-0 overflow-hidden rounded-full"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-        >
-          {[...Array(3)].map((_, i) => (
-            <motion.div
-              key={i}
-              className="absolute w-1 h-1 rounded-full bg-white"
-              style={{
-                top: `${20 + i * 25}%`,
-                left: `${60 + i * 10}%`,
-              }}
-              animate={{
-                opacity: [0.3, 1, 0.3],
-                scale: [0.8, 1.2, 0.8],
-              }}
-              transition={{
-                duration: 2,
-                delay: i * 0.3,
-                repeat: Infinity,
-              }}
+    <div className="flex items-center p-1 rounded-full bg-slate-900/80 border border-cyan-500/25 backdrop-blur-xl shadow-[0_0_15px_rgba(0,0,0,0.4)]">
+      {/* 3-State Interactive Pill Buttons */}
+      {[
+        { id: 'dark', label: 'Dark', icon: Moon, color: 'text-cyan-400' },
+        { id: 'twilight', label: 'Twilight', icon: CloudSun, color: 'text-sky-300' },
+        { id: 'light', label: 'Light', icon: Sun, color: 'text-amber-400' },
+      ].map((mode) => {
+        const isActive = currentTheme === mode.id;
+        const Icon = mode.icon;
+
+        return (
+          <button
+            key={mode.id}
+            type="button"
+            onClick={() => applyTheme(mode.id as ThemeMode)}
+            className="relative p-1.5 rounded-full transition-colors focus:outline-none"
+            title={`${mode.label} Mode`}
+            aria-label={`${mode.label} Mode`}
+          >
+            {isActive && (
+              <motion.div
+                layoutId="themeActiveIndicator"
+                className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/30 to-blue-600/30 border border-cyan-400/50 shadow-[0_0_10px_rgba(0,229,255,0.4)] -z-10"
+                transition={{ type: 'spring', damping: 25, stiffness: 350 }}
+              />
+            )}
+            <Icon
+              className={`w-3.5 h-3.5 transition-transform ${
+                isActive ? `${mode.color} scale-110` : 'text-muted-foreground hover:text-white'
+              }`}
             />
-          ))}
-        </motion.div>
-      )}
-
-      {/* Toggle knob */}
-      <motion.div
-        className="relative w-6 h-6 rounded-full flex items-center justify-center"
-        animate={{
-          x: isDark ? 22 : 0,
-          rotate: isDark ? 360 : 0,
-        }}
-        transition={{
-          type: 'spring',
-          stiffness: 300,
-          damping: 20,
-        }}
-        style={{
-          background: isDark
-            ? 'linear-gradient(135deg, hsl(220 20% 20%), hsl(220 30% 30%))'
-            : 'linear-gradient(135deg, hsl(40 100% 60%), hsl(35 100% 55%))',
-          boxShadow: isDark
-            ? '0 0 15px hsl(var(--glow-cyan) / 0.5), inset 0 0 10px hsl(var(--glow-violet) / 0.3)'
-            : '0 0 20px hsl(40 100% 50% / 0.5)',
-        }}
-      >
-        <motion.div
-          initial={false}
-          animate={{ rotate: isDark ? 0 : 360 }}
-          transition={{ duration: 0.5 }}
-        >
-          {isDark ? (
-            <Moon className="w-3.5 h-3.5 text-glow-cyan" />
-          ) : (
-            <Sun className="w-3.5 h-3.5 text-amber-100" />
-          )}
-        </motion.div>
-      </motion.div>
-
-      {/* Glow effect */}
-      <motion.div
-        className="absolute inset-0 rounded-full opacity-0"
-        animate={{
-          opacity: [0, 0.5, 0],
-        }}
-        transition={{
-          duration: 0.5,
-        }}
-        style={{
-          background: isDark
-            ? 'radial-gradient(circle, hsl(var(--glow-cyan) / 0.5) 0%, transparent 70%)'
-            : 'radial-gradient(circle, hsl(40 100% 60% / 0.5) 0%, transparent 70%)',
-        }}
-      />
-    </motion.button>
+          </button>
+        );
+      })}
+    </div>
   );
 };
 
