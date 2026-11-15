@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ParticleBackground from './components/ParticleBackground';
 import CursorGlow from './components/CursorGlow';
+import PageTransitionLoader from './components/PageTransitionLoader';
 import Index from './pages/Index';
 import About from './pages/About';
 import Experience from './pages/Experience';
@@ -69,6 +70,7 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <PageTransitionLoader />
             <div className="relative min-h-screen">
               <ParticleBackground />
               <CursorGlow />
