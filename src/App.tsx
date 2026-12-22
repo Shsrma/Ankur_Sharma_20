@@ -10,6 +10,8 @@ import Footer from './components/Footer';
 import ParticleBackground from './components/ParticleBackground';
 import CursorGlow from './components/CursorGlow';
 import PageTransitionLoader from './components/PageTransitionLoader';
+import ScrollManager from './components/ScrollManager';
+import MobileBottomNav from './components/MobileBottomNav';
 import Index from './pages/Index';
 import About from './pages/About';
 import Experience from './pages/Experience';
@@ -70,8 +72,9 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ScrollManager />
             <PageTransitionLoader />
-            <div className="relative min-h-screen">
+            <div className="relative min-h-screen pb-bottom-nav">
               <ParticleBackground />
               <CursorGlow />
               <Analytics />
@@ -96,6 +99,7 @@ const App = () => {
               </main>
               <Footer />
             </div>
+            <MobileBottomNav />
           </BrowserRouter>
         </TooltipProvider>
       </QueryClientProvider>

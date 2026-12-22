@@ -5,7 +5,13 @@ import { toast } from 'sonner';
 
 export type ThemeMode = 'dark' | 'twilight' | 'light';
 
-const ThemeToggle: React.FC = () => {
+interface ThemeToggleProps {
+  /** 'large' gives 44px touch targets with visible labels (used in the mobile More sheet). */
+  size?: 'default' | 'large';
+}
+
+const ThemeToggle: React.FC<ThemeToggleProps> = ({ size = 'default' }) => {
+  const isLarge = size === 'large';
   const [currentTheme, setCurrentTheme] = useState<ThemeMode>('dark');
 
   useEffect(() => {
@@ -62,7 +68,13 @@ const ThemeToggle: React.FC = () => {
   };
 
   return (
-    <div className="flex items-center p-1 rounded-full bg-slate-900/80 border border-cyan-500/25 backdrop-blur-xl shadow-[0_0_15px_rgba(0,0,0,0.4)]">
+    <div
+      role="group"
+      aria-label="Theme"
+      className={`flex items-center p-1 rounded-full bg-slate-900/80 border border-cyan-500/25 backdrop-blur-xl shadow-[0_0_15px_rgba(0,0,0,0.4)] ${
+        isLarge ? 'w-full justify-between gap-1' : ''
+      }`}
+    >
       {/* 3-State Interactive Pill Buttons */}
       {[
         { id: 'dark', label: 'Dark', icon: Moon, color: 'text-cyan-400' },
@@ -77,22 +89,31 @@ const ThemeToggle: React.FC = () => {
             key={mode.id}
             type="button"
             onClick={() => applyTheme(mode.id as ThemeMode)}
-            className="relative p-1.5 rounded-full transition-colors focus:outline-none"
+            className={`relative rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              isLarge ? 'flex-1 min-h-11 px-3 flex items-center justify-center gap-2 text-sm' : 'p-1.5'
+            }`}
             title={`${mode.label} Mode`}
             aria-label={`${mode.label} Mode`}
+            aria-pressed={isActive}
           >
             {isActive && (
               <motion.div
-                layoutId="themeActiveIndicator"
+                layoutId={isLarge ? 'themeActiveIndicatorLarge' : 'themeActiveIndicator'}
                 className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/30 to-blue-600/30 border border-cyan-400/50 shadow-[0_0_10px_rgba(0,229,255,0.4)] -z-10"
                 transition={{ type: 'spring', damping: 25, stiffness: 350 }}
               />
             )}
             <Icon
-              className={`w-3.5 h-3.5 transition-transform ${
+              aria-hidden="true"
+              className={`${isLarge ? 'w-4 h-4' : 'w-3.5 h-3.5'} transition-transform ${
                 isActive ? `${mode.color} scale-110` : 'text-muted-foreground hover:text-white'
               }`}
             />
+            {isLarge && (
+              <span className={isActive ? 'text-foreground font-semibold' : 'text-muted-foreground'}>
+                {mode.label}
+              </span>
+            )}
           </button>
         );
       })}

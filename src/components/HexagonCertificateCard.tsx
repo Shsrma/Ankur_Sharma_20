@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { CertificationItem } from '@/data/certifications';
+import { useHideBottomNav } from '@/lib/bottomNavVisibility';
 
 interface HexagonCertificateCardProps {
   cert: CertificationItem;
@@ -25,6 +26,7 @@ export const HexagonCertificateCard: React.FC<HexagonCertificateCardProps> = ({
   index,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  useHideBottomNav(isModalOpen);
   const [copied, setCopied] = useState(false);
 
   // Derive an emblem acronym / icon representation for the central badge

@@ -21,6 +21,7 @@ import {
   Store,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '@/data/projects';
+import { useHideBottomNav } from '@/lib/bottomNavVisibility';
 
 // Suit mappings and neon theme palettes matching the reference image (Spade, Heart, Club, Diamond)
 const SUIT_MAP: Record<
@@ -113,6 +114,7 @@ const HolographicProjectCarousel: React.FC<HolographicProjectCarouselProps> = ({
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [inspectedProject, setInspectedProject] = useState<ProjectItem | null>(null);
+  useHideBottomNav(inspectedProject !== null);
 
   // Auto-rotation loop
   useEffect(() => {
@@ -199,7 +201,7 @@ const HolographicProjectCarousel: React.FC<HolographicProjectCarouselProps> = ({
   const activeSuit = SUIT_MAP[activeProject.id] || SUIT_MAP['supportsphere-ai'];
 
   return (
-    <div className="w-full relative select-none">
+    <div className="w-full relative select-none" data-no-swipe>
       {/* ========================================================================= */}
       {/* 3D HOLOGRAPHIC TELEPORTATION CYLINDER (Matching media_1794768770480_b55d41e9.jpg) */}
       {/* ========================================================================= */}

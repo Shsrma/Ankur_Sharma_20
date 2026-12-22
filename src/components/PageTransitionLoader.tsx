@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Wifi, Zap, Activity, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { DESKTOP_QUERY, REDUCED_MOTION_QUERY } from '@/hooks/useMediaQuery';
 
 interface NetworkTelemetry {
   effectiveType: string;
@@ -64,20 +65,21 @@ export const PageTransitionLoader: React.FC = () => {
   const [telemetry, setTelemetry] = useState<NetworkTelemetry>(getNetworkStats());
   const prevPathRef = useRef<string>(location.pathname);
 
-  // Trigger transition and instant scroll-to-top whenever pathname changes
+  // Show the progress HUD when the page changes. Scroll position is handled by
+  // ScrollManager (top for new pages, restored for Back/Forward).
   useEffect(() => {
-    // 1. Guarantee every new page starts from the very top (never previous scroll position)
-    try {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-    } catch {
-      window.scrollTo(0, 0);
-    }
-
-    // If first mount, do not show full blocking transition
+    // If first mount, do not show the transition
     if (prevPathRef.current === location.pathname) {
       return;
     }
     prevPathRef.current = location.pathname;
+
+    // Phones/tablets (bottom menu) and reduced-motion users get instant page changes.
+    const media = (query: string) =>
+      typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia(query).matches;
+    if (!media(DESKTOP_QUERY) || media(REDUCED_MOTION_QUERY)) {
+      return;
+    }
 
     // 2. Fetch fresh live network speed telemetry
     const stats = getNetworkStats();
