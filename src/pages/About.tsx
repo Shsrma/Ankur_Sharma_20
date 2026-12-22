@@ -78,8 +78,8 @@ const About = () => {
             <div>
               <h2 className="text-2xl font-display font-bold mb-4 neon-text">Professional Summary</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                I am a final-year Computer Science and Engineering student at Vivekananda Global
-                University, Jaipur (2022–2026) with a CGPA of 7.56/10. My focus spans Full Stack Web
+                I am a graduate of Vivekananda Global University, Jaipur, with a B.Tech in Computer
+                Science and Engineering (2022–2026) and a CGPA of 7.56/10. My focus spans Full Stack Web
                 Development (MERN Stack), Machine Learning, and secure software architectures.
               </p>
               <p className="text-muted-foreground leading-relaxed">

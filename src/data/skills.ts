@@ -25,7 +25,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         category: 'languages',
         proficiency: 'Advanced',
         description: 'Primary language for ML modeling, data analysis, and backend systems.',
-        verifiedIn: 'SupportSphere AI, Fraud Detection, Disease Prediction',
+        verifiedIn: 'Fraud Detection (CCRD), Hybrid Blockchain Storage, Disease Prediction',
       },
       {
         name: 'JavaScript',
@@ -39,7 +39,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         category: 'languages',
         proficiency: 'Proficient',
         description: 'Object-Oriented Programming (OOP), strong typing, and algorithm implementations.',
-        verifiedIn: 'Academic Coursework & DSA Benchmarks',
+        verifiedIn: 'Hybrid Blockchain Storage (Java verification service), Coursework',
       },
       {
         name: 'C++',
@@ -109,7 +109,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'ml',
     title: 'AI / Machine Learning & Concepts',
-    description: 'Statistical modeling, algorithmic pipelines, feature engineering, and applied NLP',
+    description: 'Classification, anomaly detection and model evaluation, with NLP basics',
     skills: [
       {
         name: 'Machine Learning',
@@ -137,21 +137,26 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         category: 'ml',
         proficiency: 'Proficient',
         description: 'Data visualization, histogram plots, ROC curves, and correlation heatmaps.',
-        verifiedIn: 'IBM Data Visualization & Fraud EDA',
       },
       {
         name: 'Scikit-learn',
         category: 'ml',
         proficiency: 'Proficient',
-        description: 'Classifiers, ensemble Random Forests, SMOTE balancing, and evaluation metrics.',
+        description: 'Classification models, model training and evaluation metrics.',
         verifiedIn: 'Credit Card Fraud, Disease Prediction',
       },
       {
-        name: 'NLP (Natural Language Processing)',
+        name: 'XGBoost',
         category: 'ml',
         proficiency: 'Proficient',
-        description: 'Text tokenization, sentiment extraction, and query intent processing.',
-        verifiedIn: 'SupportSphere AI (Customer Support System)',
+        description: 'Gradient-boosted classification with probability calibration.',
+        verifiedIn: 'Credit Card Fraud Detection (CCRD)',
+      },
+      {
+        name: 'NLP basics',
+        category: 'ml',
+        proficiency: 'Familiar',
+        description: 'Basic natural language processing concepts.',
       },
       {
         name: 'Feature Engineering',
@@ -186,7 +191,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         category: 'databases',
         proficiency: 'Proficient',
         description: 'Relational 3NF schemas, indexed queries, joins, and foreign key relationships.',
-        verifiedIn: 'Peri Technologies, Credit Card Fraud Project',
+        verifiedIn: 'Peri Technologies (GoDirect)',
       },
       {
         name: 'MongoDB',
@@ -263,7 +268,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         category: 'exposure',
         proficiency: 'Familiar',
         description: 'S3 cloud bucket storage, EC2 basic instance management, and deployment workflows.',
-        verifiedIn: 'Peri Technologies (Production Asset Hosting)',
+        verifiedIn: 'Peri Technologies (GoDirect)',
       },
       {
         name: 'Postman',
@@ -347,7 +352,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         category: 'security',
         proficiency: 'Proficient',
         description: 'Stateless bearer token authorization, payload signing, and secure cookie storage.',
-        verifiedIn: 'SkillFied Mentor MERN Backend & APIs',
+        verifiedIn: 'SupportSphere AI, MERN Authentication System',
       },
     ],
   },

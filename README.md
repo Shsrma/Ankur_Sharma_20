@@ -37,7 +37,7 @@ Built strictly against official primary documentation (verified resume and compl
 ---
 
 ### 2. 3D Holographic Cylinder Projects Stage
-*Interactive 3D cylindrical chamber featuring upper neon purple emitter rings, lower cyan pedestal, floating holographic cyber-glass cards (♠ SupportSphere AI, ♥ Fraud Detection, ♣ Blockchain Storage, ♦ Smart Portfolio), orbital lasers, and full architectural inspection modals.*
+*Interactive 3D cylindrical chamber featuring upper neon purple emitter rings, lower cyan pedestal, floating holographic cyber-glass cards (♠ SupportSphere AI, ♥ Fraud Detection, ♣ Blockchain Storage, ✦ Shree Creation, ♦ Smart Portfolio), orbital lasers, and full architectural inspection modals.*
 
 ![3D Holographic Projects Stage](docs/screenshots/projects.png)
 
@@ -94,12 +94,14 @@ Built strictly against official primary documentation (verified resume and compl
 ### 🃏 4. 3D Holographic Cylinder Projects Stage (`/projects`)
 - Modeled after sci-fi teleportation pods with rotating ceiling purple rings and lower cyan floor tracks.
 - 3D rotating cards featuring neon symbols:
-  - ♠ **SupportSphere AI** (Conversational NLP Assistant | Python)
-  - ♥ **Credit Card Fraud Detection** (Financial ML Classifier with SMOTE)
-  - ♣ **Hybrid Blockchain Cloud Storage** (SHA-256 Tamper-Proof Cryptography)
+  - ♠ **SupportSphere AI** (MERN ticket platform with Google Gemini ticket analysis | React, Node.js, Express, MongoDB)
+  - ♥ **Credit Card Fraud Detection (CCRD)** (Calibrated XGBoost + rules: approve / review / decline | Python, FastAPI, React, TypeScript)
+  - ♣ **Hybrid Blockchain Cloud Storage** (IPFS storage with a SHA-256 hash-linked ledger and a Java verification service | Python, Flask, Java)
+  - ✦ **Shree Creation** (Bilingual English/Hindi catalogue and admin system | React, Node.js, Express, MongoDB, Cloudinary)
   - ♦ **Smart Professional Portfolio 2.0** (React 18 + TypeScript + Vite)
-  - ★ **Disease Prediction System** (Healthcare Diagnostic Classifier)
-  - ⚡ **Real-time Chat Application** (WebSocket Bidirectional Streaming)
+  - ★ **Disease Prediction System** (Supervised learning models that predict a likely disease from symptoms)
+  - ⚡ **Real-time Chat Application** (Socket.io messaging on the MERN stack)
+  - 🛡️ **MERN Stack Authentication System** (JWT with refresh tokens, Google sign-in, TOTP two-factor)
 
 ---
 
@@ -110,28 +112,28 @@ Built strictly against official primary documentation (verified resume and compl
   *Vivekananda Global University, Jaipur, Rajasthan (2022 – 2026)*  
   **CGPA: 7.56 / 10**
 
-### 💼 Production Internships
+### 💼 Internships
 1. **Peri Technologies Pvt Ltd** — *Software Development Intern*  
    *05/2026 – 08/2026 | New Delhi*  
-   - Developed production e-commerce features for Canadian client **GoDirect Technologies Inc** using PHP, Laravel, React, React Native, Python, AWS, and RESTful APIs.  
-   - Implemented order merging and credit card vaulting backend workflows.
+   - Worked on the live mobile app, seller/admin portal and APIs of **GoDirect Technologies Inc**, a Canadian e-commerce grocery company, using PHP, Laravel, React Native, MySQL and AWS.  
+   - Delivered Add Items to a Placed Order, Saved Cards for faster checkout, and Smart Reorder Forecasting.
 2. **SkillFied Mentor** — *MERN Stack Developer Intern*  
    *01/2026 – 04/2026 | Remote*  
    - Built responsive full-stack applications with MongoDB, Express.js, React.js, and Node.js.  
-   - Designed secure RESTful APIs with JWT authentication. Credential ID: `3b41c044-9f11-4fb1-9a98-8c229d0ebf89`.
+   - Designed REST APIs, connected them to the frontend, fixed integration issues and took part in deployments. Credential ID: `3b41c044-9f11-4fb1-9a98-8c229d0ebf89`.
 3. **InternPe** — *Web Developer Intern*  
    *06/2024 – 07/2024 | Jaipur, India*  
    - Built responsive web pages with HTML5, CSS3, JavaScript, and client-side form validation. Credential ID: `IPI#28564`.
 
-### 📜 Industry Certifications
-- **IBM Cyber Security Certification** — *IBM Skills Network*
-- **Excel Basics for Data Analysis** — *IBM (Coursera: `37B8LNSFCB2G`)*
-- **Introduction to Data Analytics** — *IBM (Coursera: `EVQWFZ76B5NB`)*
-- **Data Science Math Skills** — *Duke University (Coursera: `PFWPBS4274YK`)*
-- **Data Visualization** — *University of Illinois Urbana-Champaign (Coursera: `9CPN4R66KVSG`)*
-- **Data Visualization & Dashboards with Excel and Cognos** — *IBM (Coursera: `TEMWUAJ378ZY`)*
-- **Business Fundamentals for Entrepreneurs** — *NPTEL*
-- **Management Information System** — *NPTEL*
+### 📜 Certifications
+- **Cyber Security (PBEL 2.3)** — *IBM Developer Skills Network (`PBELCS231IN`), May 2026*
+- **Data Science Math Skills** — *Duke University (Coursera: `37B8LNSFCB2G`), May 2023*
+- **Data Visualization** — *University of Illinois Urbana-Champaign (Coursera: `EVQWFZ76B5NB`), Oct 2023*
+- **Introduction to Data Analytics** — *IBM (Coursera: `PFWPBS4274YK`), Nov 2023*
+- **Excel Basics for Data Analysis** — *IBM (Coursera: `9CPN4R66KVSG`), Nov 2023*
+- **Data Visualization and Dashboards with Excel and Cognos** — *IBM (Coursera: `TEMWUAJ378ZY`), Nov 2023*
+- **Business Fundamentals for Entrepreneurs (Part 2: External Operations)** — *NPTEL Elite, IIT Bombay (`NPTEL24MG67S457801405`), Feb–Mar 2024*
+- **Management Information System** — *NPTEL Elite, IIT Kharagpur (`NPTEL24MG96S551802068`), Jul–Oct 2024*
 
 ---
 
@@ -142,7 +144,7 @@ Built strictly against official primary documentation (verified resume and compl
 | **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, Framer Motion, Lucide Icons, Canvas API |
 | **State & Navigation** | React Router DOM v6, TanStack Query v5, Context API |
 | **Backend & APIs** | Node.js, Express.js, Mongoose ODM, MongoDB, RESTful APIs, JWT Auth |
-| **Data & ML** | Python, Scikit-learn, Pandas, NumPy, Matplotlib, SMOTE, Jupyter |
+| **Data & ML** | Python, Scikit-learn, XGBoost, Pandas, NumPy, Matplotlib |
 | **DevOps & Quality** | Vitest, Testing Library, TypeScript Compiler (`tsc`), Netlify CI/CD, Git & GitHub |
 
 ---

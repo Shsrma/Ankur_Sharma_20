@@ -71,7 +71,7 @@ export const PROFILE: ProfileData = {
   headline:
     'Computer Science Engineer | AI/ML | Python | Software Development',
   summary:
-    'Computer Science Engineering student at Vivekananda Global University (CGPA: 7.56/10) with practical industry experience across 3 software engineering internships. Skilled in AI/Machine Learning, Python, MERN Stack (React, Node.js), and secure backend systems with a focus on real-world engineering impact.',
+    'Computer Science Engineering graduate of Vivekananda Global University (B.Tech CSE, 2022–2026, CGPA: 7.56/10) with practical industry experience across 3 software engineering internships. Skilled in AI/Machine Learning, Python, MERN Stack (React, Node.js), and secure backend systems with a focus on real-world engineering impact.',
   location: 'Rajasthan, India',
   portfolioUrl: 'https://ankursharma-20.netlify.app/',
   resumeUrl: '/Ankur_Sharma_Resume.pdf',

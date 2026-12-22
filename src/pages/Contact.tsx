@@ -17,10 +17,15 @@ import {
   HelpCircle,
   Phone,
   Check,
+  AlertTriangle,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { PROFILE, PROFILE_LINKS } from '@/data/profile';
-import { contactAPI } from '@/lib/api';
+import {
+  CONTACT_FORM_NAME,
+  CONTACT_HONEYPOT_FIELD,
+  submitContactForm,
+} from '@/lib/contactForm';
 
 interface FormData {
   name: string;
@@ -82,6 +87,8 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [formErrors, setFormErrors] = useState<FormError[]>([]);
+  const [submitFailed, setSubmitFailed] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   const handleCopyEmail = () => {
@@ -133,41 +140,26 @@ const Contact = () => {
 
     setIsSubmitting(true);
     setFormErrors([]);
+    setSubmitFailed(false);
 
     try {
-      // Map to backend schema
-      const payload = {
-        name: formData.name,
-        email: formData.email,
-        phone: '',
-        message: `[Intent: ${formData.intent.toUpperCase()}]\n\n${formData.message}`,
-        recipient: 'both' as const,
-      };
-
-      const response = await contactAPI.submit(payload);
-
-      if (response.success) {
-        setIsSubmitted(true);
-        toast.success('Message received!', {
-          description: "Thank you for reaching out. I'll get back to you shortly.",
-        });
-      } else if (response.errors && response.errors.length > 0) {
-        setFormErrors(response.errors);
-        toast.error('Please fix the errors below');
-      } else {
-        // Graceful fallback: trigger mailto if backend endpoint is unavailable
-        window.location.href = `mailto:${PROFILE.contact.primaryEmail}?subject=${encodeURIComponent(
-          `Inquiry from ${formData.name}`
-        )}&body=${encodeURIComponent(formData.message)}`;
-        setIsSubmitted(true);
-      }
-    } catch (error) {
-      console.warn('Backend contact route offline, offering direct mailto fallback:', error);
-      // Graceful fallback to client mailto
-      window.location.href = `mailto:${PROFILE.contact.primaryEmail}?subject=${encodeURIComponent(
-        `Portfolio Inquiry from ${formData.name}`
-      )}&body=${encodeURIComponent(formData.message)}`;
+      await submitContactForm({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        intent: formData.intent,
+        message: formData.message.trim(),
+        [CONTACT_HONEYPOT_FIELD]: honeypot,
+      });
       setIsSubmitted(true);
+      toast.success('Message sent!', {
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+    } catch (error) {
+      console.error('Contact form submission failed:', error);
+      setSubmitFailed(true);
+      toast.error('Your message could not be sent', {
+        description: `Please email me directly at ${PROFILE.contact.primaryEmail}.`,
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -340,7 +332,7 @@ const Contact = () => {
                 Send a Direct Note
               </h2>
               <p className="text-xs sm:text-sm text-muted-foreground">
-                Drop your message below. It dispatches directly to my primary inbox.
+                Drop your message below and I'll reply by email.
               </p>
             </div>
 
@@ -357,13 +349,13 @@ const Contact = () => {
                   Thank You for Reaching Out!
                 </h3>
                 <p className="text-sm text-muted-foreground max-w-md mx-auto">
-                  Your message has been dispatched to my inbox. I usually review messages daily and
-                  will get back to you shortly.
+                  Your message has been sent. I'll reply to the email address you gave.
                 </p>
                 <button
                   type="button"
                   onClick={() => {
                     setIsSubmitted(false);
+                    setHoneypot('');
                     setFormData({
                       name: '',
                       email: '',
@@ -377,7 +369,30 @@ const Contact = () => {
                 </button>
               </motion.div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form
+                name={CONTACT_FORM_NAME}
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot={CONTACT_HONEYPOT_FIELD}
+                onSubmit={handleSubmit}
+                className="space-y-5"
+              >
+                <input type="hidden" name="form-name" value={CONTACT_FORM_NAME} />
+                {/* Honeypot: hidden from people and screen readers; bots that fill it are rejected by Netlify. */}
+                <div className="hidden" aria-hidden="true">
+                  <label>
+                    Leave this field empty
+                    <input
+                      type="text"
+                      name={CONTACT_HONEYPOT_FIELD}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={honeypot}
+                      onChange={(e) => setHoneypot(e.target.value)}
+                    />
+                  </label>
+                </div>
+
                 {/* Intent Selector Chips */}
                 <div>
                   <label className="block text-xs font-mono text-muted-foreground uppercase mb-2">
@@ -478,6 +493,25 @@ const Contact = () => {
                   )}
                 </div>
 
+                {submitFailed && (
+                  <div
+                    role="alert"
+                    className="flex items-start gap-3 p-4 rounded-xl border border-red-500/40 bg-red-950/40 text-sm text-red-200"
+                  >
+                    <AlertTriangle className="w-5 h-5 shrink-0 text-red-400 mt-0.5" aria-hidden="true" />
+                    <p>
+                      Sorry, your message could not be sent. Please email me directly at{' '}
+                      <a
+                        href={`mailto:${PROFILE.contact.primaryEmail}`}
+                        className="font-semibold text-red-100 underline underline-offset-2 hover:text-white"
+                      >
+                        {PROFILE.contact.primaryEmail}
+                      </a>
+                      .
+                    </p>
+                  </div>
+                )}
+
                 {/* Submit Button & Reassurance */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-mono">
@@ -536,7 +570,7 @@ const Contact = () => {
                 </div>
                 <div className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>Graduating B.Tech CSE in 2026 with 3 completed production internships.</span>
+                  <span>B.Tech CSE graduate (2022–2026) with 3 completed internships.</span>
                 </div>
               </div>
             </div>

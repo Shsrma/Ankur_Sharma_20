@@ -18,6 +18,7 @@ import {
   Code2,
   CheckCircle2,
   ArrowRight,
+  Store,
 } from 'lucide-react';
 import { PROJECTS, type ProjectItem } from '@/data/projects';
 
@@ -56,6 +57,14 @@ const SUIT_MAP: Record<
     glowColor: 'rgba(168, 85, 247, 0.85)',
     badgeColor: 'bg-purple-950 text-purple-300 border-purple-500/40',
     textColor: 'text-purple-300',
+  },
+  'shree-creation': {
+    symbol: '✦',
+    icon: Store,
+    neonColor: '#f97316',
+    glowColor: 'rgba(249, 115, 22, 0.85)',
+    badgeColor: 'bg-orange-950 text-orange-300 border-orange-500/40',
+    textColor: 'text-orange-300',
   },
   'personal-portfolio': {
     symbol: '♦',

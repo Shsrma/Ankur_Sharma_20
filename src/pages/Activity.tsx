@@ -21,69 +21,40 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROFILE_LINKS } from '@/data/profile';
+import { PROJECTS } from '@/data/projects';
 import { fetchPublicRepositories, type GitHubRepositorySummary } from '@/lib/github';
 
-// Fallback verified flagship repositories for instant display even when API is rate-limited
-const VERIFIED_FEATURED_REPOS: GitHubRepositorySummary[] = [
-  {
-    id: 101,
-    name: 'SupportSphere-AI',
-    html_url: 'https://github.com/Shsrma/SupportSphere-AI',
-    description:
-      'AI-powered intelligent customer support system leveraging Natural Language Processing (NLP) for automated conversation workflows.',
-    language: 'Python',
-    stargazers_count: 5,
-    forks_count: 2,
-    updated_at: '2026-03-15T10:00:00Z',
-  },
-  {
-    id: 102,
-    name: 'Credit-Card-Fraud-Detection-System',
-    html_url: 'https://github.com/Shsrma',
-    description:
-      'High-precision machine learning fraud detection pipeline featuring SMOTE class balancing, anomaly detection, and MySQL logging.',
-    language: 'Python',
-    stargazers_count: 4,
-    forks_count: 1,
-    updated_at: '2026-02-20T12:00:00Z',
-  },
-  {
-    id: 103,
-    name: 'Hybrid-Blockchain-Cloud-Storage',
-    html_url: 'https://github.com/Shsrma',
-    description:
-      'Decentralized tamper-evident file storage architecture using SHA-256 chunk hashing and blockchain immutability validation.',
-    language: 'Python',
-    stargazers_count: 3,
-    forks_count: 1,
-    updated_at: '2026-01-25T14:30:00Z',
-  },
-  {
-    id: 104,
-    name: 'ankur-s-cyber-canvas',
-    html_url: 'https://github.com/Shsrma/ankur-s-cyber-canvas',
-    description:
-      'Smart Professional Portfolio 2.0 with cyber-glassmorphism styling, 3D concentric tech arsenal reactor, and three-state theme switcher.',
-    language: 'TypeScript',
-    stargazers_count: 6,
-    forks_count: 3,
-    updated_at: '2026-04-10T08:15:00Z',
-  },
-];
+// A repository card. Star and fork counts are optional: they are only shown when they
+// come from the live GitHub API, never from saved data.
+type RepoCard = Pick<GitHubRepositorySummary, 'id' | 'name' | 'html_url' | 'description'> &
+  Partial<Pick<GitHubRepositorySummary, 'language' | 'stargazers_count' | 'forks_count'>>;
+
+const GITHUB_REPO_URL = /^https:\/\/github\.com\/[^/]+\/([^/]+)\/?$/;
+
+// Saved list shown while the GitHub API loads or if it fails (e.g. rate limit).
+// Built from the project data so names, links and descriptions stay in one place.
+const SAVED_REPOS: RepoCard[] = PROJECTS.flatMap((project, index) => {
+  const match = GITHUB_REPO_URL.exec(project.githubUrl);
+  return match
+    ? [{ id: index + 1, name: match[1], html_url: project.githubUrl, description: project.subtitle }]
+    : [];
+});
+
+type ActivityTab = 'all' | 'github' | 'kaggle' | 'milestones';
 
 const MILESTONES = [
   {
     date: 'May 2026 – Aug 2026',
     title: 'Software Development Intern',
     org: 'Peri Technologies Pvt Ltd (New Delhi)',
-    desc: 'Shipped production features with PHP, Laravel, React, and AWS for Canadian client GoDirect Inc.',
+    desc: "Worked on GoDirect Technologies' live mobile app, seller/admin portal and APIs with PHP, Laravel, React Native, MySQL and AWS.",
     badge: 'Production Engineering',
   },
   {
     date: 'Jan 2026 – Apr 2026',
     title: 'MERN Stack Developer Intern',
     org: 'SkillFied Mentor (Remote)',
-    desc: 'Built full-stack React and Express.js REST APIs with MongoDB and JWT authentication.',
+    desc: 'Developed full-stack web applications with MongoDB, Express.js, React.js and Node.js, and designed REST APIs.',
     badge: 'Full Stack',
   },
   {
@@ -96,9 +67,10 @@ const MILESTONES = [
 ];
 
 const Activity = () => {
-  const [repositories, setRepositories] = useState<GitHubRepositorySummary[]>(VERIFIED_FEATURED_REPOS);
+  const [repositories, setRepositories] = useState<RepoCard[]>(SAVED_REPOS);
+  const [repoSource, setRepoSource] = useState<'saved' | 'github'>('saved');
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState<'all' | 'github' | 'kaggle' | 'milestones'>('all');
+  const [activeTab, setActiveTab] = useState<ActivityTab>('all');
 
   useEffect(() => {
     let isMounted = true;
@@ -108,9 +80,10 @@ const Activity = () => {
         const data = await fetchPublicRepositories(PROFILE_LINKS.githubUser, 6);
         if (isMounted && data && data.length > 0) {
           setRepositories(data);
+          setRepoSource('github');
         }
       } catch (error) {
-        console.error('GitHub repo fetch failed, using verified portfolio records:', error);
+        console.error('GitHub repo fetch failed, showing the saved repository list:', error);
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -164,7 +137,7 @@ const Activity = () => {
           <div className="glass-panel p-4 rounded-2xl border border-cyan-500/20 text-center flex flex-col items-center justify-center">
             <span className="text-2xl sm:text-3xl font-display font-black text-cyan-400">3</span>
             <span className="text-xs font-mono text-muted-foreground mt-1">
-              Production Internships
+              Internships
             </span>
           </div>
           <div className="glass-panel p-4 rounded-2xl border border-cyan-500/20 text-center flex flex-col items-center justify-center">
@@ -176,7 +149,7 @@ const Activity = () => {
           <div className="glass-panel p-4 rounded-2xl border border-cyan-500/20 text-center flex flex-col items-center justify-center">
             <span className="text-2xl sm:text-3xl font-display font-black text-emerald-400">8</span>
             <span className="text-xs font-mono text-muted-foreground mt-1">
-              Industry Certifications
+              Certifications
             </span>
           </div>
           <div className="glass-panel p-4 rounded-2xl border border-cyan-500/20 text-center flex flex-col items-center justify-center">
@@ -238,16 +211,18 @@ const Activity = () => {
         {/* Interactive Filter Tabs */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-8 pb-4 border-b border-cyan-500/20">
           <div className="flex flex-wrap gap-2">
-            {[
-              { id: 'all', label: 'All Highlights' },
-              { id: 'github', label: 'GitHub Repositories' },
-              { id: 'kaggle', label: 'Kaggle & Data Science' },
-              { id: 'milestones', label: 'Career Milestones' },
-            ].map((tab) => (
+            {(
+              [
+                { id: 'all', label: 'All Highlights' },
+                { id: 'github', label: 'GitHub Repositories' },
+                { id: 'kaggle', label: 'Kaggle' },
+                { id: 'milestones', label: 'Career Milestones' },
+              ] satisfies { id: ActivityTab; label: string }[]
+            ).map((tab) => (
               <button
                 key={tab.id}
                 type="button"
-                onClick={() => setActiveTab(tab.id as any)}
+                onClick={() => setActiveTab(tab.id)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-mono transition-all ${
                   activeTab === tab.id
                     ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_15px_rgba(0,229,255,0.4)]'
@@ -260,7 +235,11 @@ const Activity = () => {
           </div>
 
           <span className="text-xs font-mono text-cyan-400/80 hidden sm:inline">
-            Status: Active & Synced
+            {loading
+              ? 'Loading from GitHub…'
+              : repoSource === 'github'
+                ? 'Live from GitHub'
+                : 'Saved list (GitHub unavailable)'}
           </span>
         </div>
 
@@ -328,12 +307,18 @@ const Activity = () => {
 
                     <div className="flex items-center justify-between text-[11px] font-mono text-muted-foreground border-t border-cyan-500/15 pt-2.5 mt-2">
                       <div className="flex items-center gap-3">
-                        <span className="flex items-center gap-1 text-cyan-300">
-                          <Star className="w-3 h-3" /> {repo.stargazers_count}
-                        </span>
-                        <span className="flex items-center gap-1">
-                          <GitBranch className="w-3 h-3" /> {repo.forks_count}
-                        </span>
+                        {typeof repo.stargazers_count === 'number' && (
+                          <span className="flex items-center gap-1 text-cyan-300">
+                            <Star className="w-3 h-3" aria-hidden="true" />
+                            <span className="sr-only">Stars:</span> {repo.stargazers_count}
+                          </span>
+                        )}
+                        {typeof repo.forks_count === 'number' && (
+                          <span className="flex items-center gap-1">
+                            <GitBranch className="w-3 h-3" aria-hidden="true" />
+                            <span className="sr-only">Forks:</span> {repo.forks_count}
+                          </span>
+                        )}
                       </div>
                       <span className="group-hover:translate-x-1 transition-transform text-cyan-400">
                         View ↗
@@ -363,7 +348,7 @@ const Activity = () => {
                       </div>
                       <div>
                         <h3 className="font-display font-bold text-sm text-foreground">
-                          Kaggle ML Notebooks
+                          Kaggle Profile
                         </h3>
                         <span className="text-[10px] font-mono text-muted-foreground">
                           @{PROFILE_LINKS.kaggleUser}
@@ -376,40 +361,11 @@ const Activity = () => {
                       rel="noopener noreferrer"
                       className="text-xs font-mono text-blue-400 hover:text-white flex items-center gap-1"
                     >
-                      <span>Explore</span>
+                      <span>View profile</span>
                       <ExternalLink className="w-3 h-3" />
                     </a>
                   </div>
 
-                  <div className="space-y-2.5">
-                    <div className="p-3 rounded-xl bg-slate-950/70 border border-blue-500/20 hover:border-blue-400/50 transition-colors">
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-xs font-bold text-foreground">
-                          Disease Prediction Modeling
-                        </span>
-                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300">
-                          Notebook
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground">
-                        Supervised multi-class healthcare classification with symptom mapping and evaluation metrics.
-                      </p>
-                    </div>
-
-                    <div className="p-3 rounded-xl bg-slate-950/70 border border-blue-500/20 hover:border-blue-400/50 transition-colors">
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-xs font-bold text-foreground">
-                          Credit Card Fraud EDA & SMOTE
-                        </span>
-                        <span className="text-[9px] font-mono px-2 py-0.5 rounded bg-blue-950 text-blue-300">
-                          Analysis
-                        </span>
-                      </div>
-                      <p className="text-[11px] text-muted-foreground">
-                        Transaction pattern anomaly detection tackling severe 99.8% class imbalance.
-                      </p>
-                    </div>
-                  </div>
                 </div>
               )}
 

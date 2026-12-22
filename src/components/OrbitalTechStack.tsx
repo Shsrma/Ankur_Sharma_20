@@ -52,10 +52,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 92,
     level: 'Advanced',
     summary:
-      'Predictive ML pipelines, classification ensembles, SMOTE balancing, feature engineering, and neural architectures.',
-    keyTechs: ['Python', 'Scikit-learn', 'Pandas', 'NumPy', 'SMOTE', 'Matplotlib'],
-    projects: ['SupportSphere AI', 'Credit Card Fraud Detection', 'Disease Prediction System'],
-    metrics: '95%+ ROC-AUC on imbalanced datasets, automated model evaluation',
+      'Classification and anomaly detection with Python: a calibrated XGBoost fraud model combined with rules, and supervised disease prediction models.',
+    keyTechs: ['Python', 'Scikit-learn', 'XGBoost', 'Pandas', 'NumPy', 'Matplotlib'],
+    projects: ['Credit Card Fraud Detection', 'Disease Prediction System'],
+    metrics: 'CCRD: 0.94 ROC-AUC and 0.65 PR-AUC on held-out synthetic data',
   },
   {
     id: 'fullstack',
@@ -68,10 +68,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 90,
     level: 'Advanced',
     summary:
-      'Component-driven frontend architecture, responsive cyber-glassmorphism layouts, custom hooks, and reactive UI state.',
-    keyTechs: ['React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    projects: ['Smart Portfolio 2.0', 'SkillFied Mentor Portal', 'E-Commerce Storefronts'],
-    metrics: '100% mobile-fluid responsiveness, zero TypeScript errors in production',
+      'Responsive React interfaces with TypeScript and Tailwind CSS, connected to REST APIs, plus React Native for mobile.',
+    keyTechs: ['React.js', 'React Native', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    projects: ['SupportSphere AI', 'Shree Creation', 'Smart Portfolio 2.0'],
+    metrics: 'MERN web apps at SkillFied Mentor; React Native app work at Peri Technologies',
   },
   {
     id: 'databases',
@@ -84,10 +84,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 85,
     level: 'Proficient',
     summary:
-      'Relational 3NF normalization, optimized query indexing, foreign key constraints, and MongoDB document aggregations.',
-    keyTechs: ['MySQL', 'MongoDB', 'PostgreSQL', 'Mongoose ODM', 'Relational Schemas'],
-    projects: ['Peri Technologies (Order Tables)', 'Real-Time Chat App', 'SkillFied Mentor'],
-    metrics: 'Sub-50ms query index performance, robust transactional integrity',
+      'MySQL in a live e-commerce backend, and MongoDB with Mongoose for MERN applications.',
+    keyTechs: ['MySQL', 'MongoDB', 'PostgreSQL', 'Mongoose'],
+    projects: ['Peri Technologies (GoDirect)', 'Shree Creation', 'Real-time Chat App'],
+    metrics: 'MySQL with Laravel at Peri Technologies; MongoDB across the MERN projects',
   },
 
   // Right Column (4 Domains matching reference image)
@@ -102,10 +102,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 86,
     level: 'Proficient',
     summary:
-      'RESTful API architecture, MVC design patterns, JWT stateless authentication, order merging, and credit card vaulting APIs.',
-    keyTechs: ['Node.js', 'Express', 'PHP', 'Laravel', 'RESTful APIs', 'JWT Auth'],
-    projects: ['Peri Technologies (GoDirect Inc Canada)', 'Chat Backend', 'Authentication Service'],
-    metrics: 'Production order consolidation APIs for Canadian grocery client',
+      'REST APIs with Node.js/Express, Laravel, FastAPI and Flask, including JWT authentication and order and payment features.',
+    keyTechs: ['Node.js', 'Express', 'PHP', 'Laravel', 'FastAPI', 'Flask', 'JWT'],
+    projects: ['Peri Technologies (GoDirect)', 'SupportSphere AI', 'MERN Authentication System'],
+    metrics: 'Delivered Add Items to a Placed Order and Saved Cards for GoDirect',
   },
   {
     id: 'cloud',
@@ -118,10 +118,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 82,
     level: 'Proficient',
     summary:
-      'Cloud storage orchestration, automated continuous deployment pipelines, Git collaborative branch workflows, and Linux bash.',
-    keyTechs: ['AWS (S3, EC2)', 'Git', 'GitHub', 'Linux Bash', 'Netlify', 'Vite'],
-    projects: ['Production CI/CD Pipelines', 'GoDirect Cloud Storage', 'Automated Deploys'],
-    metrics: 'Zero-downtime static builds, automated Git merge checks',
+      'Git and GitHub Actions, Docker, Linux, Postman, Firebase, Cloudinary and basic AWS.',
+    keyTechs: ['Git', 'GitHub Actions', 'Docker', 'Linux', 'AWS (basic)', 'Netlify'],
+    projects: ['Credit Card Fraud Detection', 'Hybrid Blockchain Cloud Storage', 'SupportSphere AI'],
+    metrics: 'Docker and CI in CCRD; CI tests in SupportSphere AI',
   },
   {
     id: 'core-cs',
@@ -134,10 +134,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 85,
     level: 'Proficient',
     summary:
-      'Data Structures & Algorithms, Object-Oriented Analysis & Design, Operating Systems, and space/time algorithmic optimization.',
-    keyTechs: ['C++', 'Java', 'OOP Design', 'DSA', 'Algorithm Analysis'],
-    projects: ['VGU Academic Engineering (CGPA 7.56/10)', 'Algorithm Benchmarks'],
-    metrics: 'Strict O(n log n) and O(1) runtime constraints in core routines',
+      'Data structures and algorithms, object-oriented programming, DBMS, operating systems and computer networks.',
+    keyTechs: ['C++', 'Java', 'OOP', 'DSA', 'DBMS'],
+    projects: ['B.Tech CSE, Vivekananda Global University'],
+    metrics: 'B.Tech CSE 2022 – 2026, CGPA 7.56 / 10',
   },
   {
     id: 'security',
@@ -150,10 +150,10 @@ export const ECOSYSTEM_DOMAINS: EcosystemDomain[] = [
     proficiency: 82,
     level: 'Proficient',
     summary:
-      'Cryptographic SHA-256 block hashing, decentralized blockchain validation, data immutability, and enterprise cybersecurity hygiene.',
-    keyTechs: ['SHA-256 Hashing', 'Blockchain', 'Hybrid Encryption', 'JWT Tokens', 'Cyber Security'],
-    projects: ['Hybrid Blockchain Cloud Storage System', 'IBM Cyber Security Certification'],
-    metrics: 'Tamper-proof file chunk validation, verified IBM credential',
+      'SHA-256 hash-linked ledgers, JWT authentication, OTP two-factor login and role-based access control.',
+    keyTechs: ['SHA-256 Hashing', 'JWT', 'OTP / 2FA', 'Role-based Access', 'Cyber Security'],
+    projects: ['Hybrid Blockchain Cloud Storage System', 'SupportSphere AI', 'IBM Cyber Security (PBEL 2.3)'],
+    metrics: 'Java service verifies ledger block hashes; IBM Cyber Security certificate',
   },
 ];
 

@@ -85,7 +85,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issueDate: 'May 30, 2023',
     credentialId: '37B8LNSFCB2G',
     verificationUrl: 'https://coursera.org/verify/37B8LNSFCB2G',
-    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf',
+    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf#page=1',
     description:
       'Authorized by Duke University. Covers core mathematical foundations essential for machine learning algorithms: set theory, probability theory, linear algebra, and rate of change calculus.',
     skills: ['Probability', 'Set Theory', 'Calculus', 'Linear Algebra'],
@@ -99,7 +99,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issueDate: 'Oct 23, 2023',
     credentialId: 'EVQWFZ76B5NB',
     verificationUrl: 'https://coursera.org/verify/EVQWFZ76B5NB',
-    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf',
+    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf#page=2',
     description:
       'Authorized by UIUC Department of Computer Science. Instructed by Prof. John C. Hart on human visual perception, multidimensional data mapping, and accurate graphical communication.',
     skills: ['Visual Perception', 'Information Design', 'Chart Design', 'Scientific Visualization'],
@@ -113,7 +113,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issueDate: 'Nov 27, 2023',
     credentialId: 'PFWPBS4274YK',
     verificationUrl: 'https://coursera.org/verify/PFWPBS4274YK',
-    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf',
+    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf#page=3',
     description:
       'Authorized by IBM Skills Network. Covers data ecosystem foundations, ETL pipelines, statistical querying, big data repositories, and foundational predictive modeling workflows.',
     skills: ['Data Ecosystem', 'ETL Pipelines', 'Statistical Analysis', 'Predictive Modeling'],
@@ -127,7 +127,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issueDate: 'Nov 27, 2023',
     credentialId: '9CPN4R66KVSG',
     verificationUrl: 'https://coursera.org/verify/9CPN4R66KVSG',
-    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf',
+    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf#page=4',
     description:
       'Authorized by IBM. Practical training on spreadsheet wrangling, formula composition, data cleaning, lookup mechanisms, and automated validation in analytical workflows.',
     skills: ['Excel Data Analysis', 'Data Cleaning', 'Spreadsheets', 'Formulas'],
@@ -141,7 +141,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     issueDate: 'Nov 27, 2023',
     credentialId: 'TEMWUAJ378ZY',
     verificationUrl: 'https://coursera.org/verify/TEMWUAJ378ZY',
-    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf',
+    certificatePdfUrl: '/certificates/Coursera_Academic_Certificates.pdf#page=5',
     description:
       'Authorized by IBM. Designing interactive executive business dashboards, KPI scorecards, and cross-functional reporting views utilizing Excel and IBM Cognos Analytics.',
     skills: ['Cognos Analytics', 'Executive Dashboards', 'Interactive Reporting', 'KPI Metrics'],
@@ -149,26 +149,30 @@ export const CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'nptel-business-fundamentals',
-    title: 'Business Fundamentals for Entrepreneurs',
-    issuer: 'NPTEL',
+    title: 'Business Fundamentals for Entrepreneurs (Part 2: External Operations)',
+    issuer: 'NPTEL Elite, IIT Bombay',
     platform: 'NPTEL',
-    issueDate: '2024',
-    verificationUrl: 'https://nptel.ac.in/',
+    issueDate: 'Feb–Mar 2024',
+    credentialId: 'NPTEL24MG67S457801405',
+    verificationUrl: 'https://nptel.ac.in/noc/E_Certificate/NPTEL24MG67S45780140530403413',
+    certificatePdfUrl: '/certificates/NPTEL_Business_Fundamentals_Part2.pdf',
     description:
-      'Study of strategic product development, operational execution, and business fundamentals for technological initiatives.',
-    skills: ['Operations Management', 'Business Strategy', 'Entrepreneurship'],
+      'NPTEL Elite certificate from IIT Bombay for the 4-week course Business Fundamentals for Entrepreneurs (Part 2: External Operations), Feb–Mar 2024.',
+    skills: ['Entrepreneurship', 'Business Fundamentals'],
     iconType: 'nptel',
   },
   {
     id: 'nptel-management-information-system',
     title: 'Management Information System',
-    issuer: 'NPTEL',
+    issuer: 'NPTEL Elite, IIT Kharagpur',
     platform: 'NPTEL',
-    issueDate: '2024',
-    verificationUrl: 'https://nptel.ac.in/',
+    issueDate: 'Jul–Oct 2024',
+    credentialId: 'NPTEL24MG96S551802068',
+    verificationUrl: 'https://nptel.ac.in/noc/E_Certificate/NPTEL24MG96S55180206803926324',
+    certificatePdfUrl: '/certificates/NPTEL_Management_Information_System.pdf',
     description:
-      'Covers organizational information flow architectures, database design for enterprise decision support, IT governance, and system life cycle planning.',
-    skills: ['Enterprise Systems', 'Database Architecture', 'IT Governance'],
+      'NPTEL Elite certificate from IIT Kharagpur for the 12-week course Management Information System, Jul–Oct 2024.',
+    skills: ['Management Information Systems', 'Information Systems'],
     iconType: 'nptel',
   },
 ];
@@ -189,15 +193,15 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'six-plus-projects',
-    title: 'Engineered 6+ Systems in AI/ML, MERN & Cloud',
+    title: 'Built 6+ Projects in AI/ML, MERN & Cloud',
     category: 'Open Source',
     timeline: '2024 – 2026',
     description:
-      'Authored and deployed over 6 complex software projects spanning Natural Language Processing (SupportSphere AI), cryptographic hybrid blockchain storage, ML fraud detection, and real-time WebSockets.',
+      'Built more than 6 software projects, including an AI ticket platform (SupportSphere AI), a fraud scoring API (CCRD), hash-linked blockchain file storage, a bilingual catalogue and admin system (Shree Creation) and a real-time chat app.',
     highlights: [
-      'SupportSphere AI: NLP automated conversational query resolution.',
-      'Hybrid Blockchain Storage: Tamper-proof SHA-256 cloud verification.',
-      'Credit Card Fraud Detection: Anomaly classification with 94% precision.',
+      'SupportSphere AI: Google Gemini ticket analysis with a keyword-based fallback.',
+      'Hybrid Blockchain Storage: files on IPFS recorded in a tamper-evident SHA-256 hash-linked ledger.',
+      'Credit Card Fraud Detection: 0.94 ROC-AUC and 0.65 PR-AUC on held-out synthetic data.',
     ],
   },
   {
@@ -206,7 +210,7 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     category: 'Academic & Hackathon',
     timeline: '2023 – 2026',
     description:
-      'Verified certifications across Cybersecurity, Machine Learning Mathematics, Data Analytics, and Information Systems from Duke University, UIUC, IBM, and NPTEL.',
+      'Verified certifications in cyber security, data science math, data analytics, data visualization and information systems from Duke University, UIUC, IBM, and NPTEL (IIT Bombay, IIT Kharagpur).',
     highlights: [
       'Duke University: Data Science Math Skills (Credential: 37B8LNSFCB2G).',
       'UIUC: Data Visualization (Credential: EVQWFZ76B5NB).',

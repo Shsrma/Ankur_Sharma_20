@@ -9,7 +9,7 @@ const WhyHireMe = () => {
       icon: CheckCircle,
       title: 'Full Stack Engineering',
       description:
-        'Hands-on experience building production-ready applications with MongoDB, Express.js, React.js, Node.js, and TypeScript.',
+        'Hands-on experience building full-stack applications with MongoDB, Express.js, React.js, Node.js, and TypeScript.',
       color: 'text-green-500',
     },
     {
@@ -30,7 +30,7 @@ const WhyHireMe = () => {
       icon: Award,
       title: 'Continuous Learner',
       description:
-        'Holder of 8+ industry certifications including IBM Cyber Security, Coursera Data Analytics, and NPTEL credentials.',
+        'Holder of 8 certifications, including IBM Cyber Security, Coursera data analytics courses, and NPTEL Elite certificates from IIT Bombay and IIT Kharagpur.',
       color: 'text-yellow-500',
     },
     {
