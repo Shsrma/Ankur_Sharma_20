@@ -165,3 +165,8 @@ export const PROFILE_LINKS = {
   resume: PROFILE.resumeUrl,
   resumeDownloadName: PROFILE.resumeDownloadName,
 };
+
+export const CONTACT_EMAILS = [
+  { label: 'Primary email', address: PROFILE.contact.primaryEmail },
+  { label: 'Secondary email', address: PROFILE.contact.alternateEmail },
+] as const;
