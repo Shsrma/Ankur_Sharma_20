@@ -3,6 +3,7 @@ import { Github, Linkedin, Mail } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PROFILE, PROFILE_LINKS } from '@/data/profile';
 import { NAV_LINKS } from '@/data/social-links';
+import EmailList from '@/components/EmailList';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -109,6 +110,9 @@ const Footer = () => {
                   </motion.a>
                 );
               })}
+            </div>
+            <div className="mt-5">
+              <EmailList />
             </div>
           </motion.div>
         </div>

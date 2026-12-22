@@ -68,7 +68,7 @@ export const SOCIAL_LINKS: SocialLinkConfig[] = [
 export const CONTACT_INFO = [
   {
     icon: Mail,
-    label: 'Primary Email (Gmail)',
+    label: 'Primary email',
     value: PROFILE.contact.primaryEmail,
     href: `mailto:${PROFILE.contact.primaryEmail}?subject=${encodeURIComponent(
       '[Inquiry] Software Engineering Opportunity'
@@ -77,7 +77,7 @@ export const CONTACT_INFO = [
   },
   {
     icon: Mail,
-    label: 'Alternate Email (Outlook)',
+    label: 'Secondary email',
     value: PROFILE.contact.alternateEmail,
     href: `mailto:${PROFILE.contact.alternateEmail}?subject=${encodeURIComponent(
       '[Inquiry] Full Stack / AI Project Discussion'
